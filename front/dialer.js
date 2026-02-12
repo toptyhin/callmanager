@@ -12,6 +12,7 @@
 // Глобальные переменные для импорта
 let tempImportData = [];
 let tempImportHeaders = [];
+let tempImportFile = null;
 
 // Базовый URL API (можно настроить через переменную окружения или конфиг)
 const API_BASE_URL = window.API_BASE_URL || 'http://localhost:8000';
@@ -1423,60 +1424,146 @@ document.addEventListener('DOMContentLoaded', () => {
       if(keep.resp) el('responsibleFilter').value = keep.resp;
     }
 
-    async function ingestContacts(list){
-      // Импорт теперь происходит через API, поэтому эта функция больше не используется напрямую
-      // Но оставляем для совместимости с существующим кодом
-      // После импорта через API нужно перезагрузить контакты
+    // === ФУНКЦИИ МАППИНГА ПОЛЕЙ ===
+    window.showMappingModal = function(headers, previewRows) {
+      const previewHtml = `
+        <table class="contacts-table" style="font-size: 13px;">
+          <thead>
+            <tr>${headers.map(h => `<th style="white-space: nowrap;">${escapeHtml(h || 'Колонка')}</th>`).join('')}</tr>
+          </thead>
+          <tbody>
+            ${previewRows.map(row => 
+              `<tr>${headers.map((_, i) => `<td>${escapeHtml(row[i] || '—')}</td>`).join('')}</tr>`
+            ).join('')}
+          </tbody>
+        </table>
+      `;
+      document.getElementById('mappingPreview').innerHTML = previewHtml;
+
+      const fieldOptions = [
+        {value: '', label: '— Не импортировать —'},
+        {value: 'name', label: 'Имя контакта'},
+        {value: 'company', label: 'Компания'},
+        {value: 'phone', label: 'Телефон'},
+        {value: 'inn', label: 'ИНН'},
+        {value: 'email', label: 'Email'},
+        {value: 'tags', label: 'Теги'},
+        {value: 'responsible', label: 'Ответственный'},
+        {value: 'stage', label: 'Этап'},
+        {value: 'notes', label: 'Заметки'}
+      ];
+
+      const autoMap = (header) => {
+        const h = String(header || '').toLowerCase().trim();
+        if(h.includes('имя') || h.includes('name') || h.includes('контакт') || h.includes('фио')) return 'name';
+        if(h.includes('компан') || h.includes('company') || h.includes('организ')) return 'company';
+        if(h.includes('телефон') || h.includes('phone') || h.includes('тел')) return 'phone';
+        if(h.includes('инн') || h.includes('inn')) return 'inn';
+        if(h.includes('email') || h.includes('почта') || h.includes('mail') || h.includes('e-mail')) return 'email';
+        if(h.includes('тег') || h.includes('tag')) return 'tags';
+        if(h.includes('ответств') || h.includes('responsible') || h.includes('manager') || h.includes('менедж')) return 'responsible';
+        if(h.includes('этап') || h.includes('stage') || h.includes('статус')) return 'stage';
+        if(h.includes('заметк') || h.includes('комментар') || h.includes('notes') || h.includes('примеч')) return 'notes';
+        return '';
+      };
+
+      const selectsHtml = headers.map((header, idx) => {
+        const autoValue = autoMap(header);
+        return `
+          <div>
+            <label class="field-label">${escapeHtml(header || 'Колонка ' + (idx+1))}</label>
+            <select class="field mapping-select" data-col-index="${idx}">
+              ${fieldOptions.map(opt => 
+                `<option value="${escapeHtml(opt.value)}" ${opt.value === autoValue ? 'selected' : ''}>${escapeHtml(opt.label)}</option>`
+              ).join('')}
+            </select>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('mappingSelects').innerHTML = selectsHtml;
+      document.getElementById('importMappingModal').classList.add('show');
+    };
+
+    window.applyMappingAndImport = async function() {
       try {
-        window.contactsData = await loadContactsFromAPI();
-        window.contactsData.forEach(c => { c.stage = normalizeStage(c.stage); });
-        window.filtered = window.contactsData.slice();
-        refreshFilterOptions();
-        applyFilters();
-        try{ renderPageNumbers(); } catch(e){}
-      } catch (error) {
-        console.error('Ошибка перезагрузки контактов после импорта:', error);
-      }
-    }
+        const selects = document.querySelectorAll('.mapping-select');
+        const mapping = {};
 
-    if (uploadInput) {
-      uploadInput.addEventListener('change', async function(e){
-        console.log('🔄 Обработчик загрузки файла вызван (новый код с API)');
-        const file = e.target.files[0];
-        if(!file) return;
+        selects.forEach(select => {
+          const colIndex = parseInt(select.dataset.colIndex);
+          const fieldName = select.value;
+          if(fieldName) mapping[colIndex] = fieldName;
+        });
 
-        // Проверка типа файла для безопасности
-        const allowedTypes = ['application/vnd.ms-excel', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', 'text/csv', 'application/csv'];
-        const allowedExtensions = ['.xls', '.xlsx', '.csv'];
-        const fileName = file.name.toLowerCase();
-        const fileExtension = fileName.substring(fileName.lastIndexOf('.'));
+        // Проверяем, что есть хотя бы одно обязательное поле
+        const hasRequiredField = Object.values(mapping).some(field => 
+          ['name', 'phone', 'company'].includes(field)
+        );
         
-        if (!allowedTypes.includes(file.type) && !allowedExtensions.includes(fileExtension)) {
-          alert('Неподдерживаемый тип файла. Разрешены только файлы Excel (.xls, .xlsx) и CSV (.csv)');
-          e.target.value = '';
+        if (!hasRequiredField) {
+          alert('Необходимо сопоставить хотя бы одно из полей: Имя, Телефон или Компания');
           return;
         }
 
-        // Проверка размера файла (максимум 10 МБ)
-        const maxSize = 10 * 1024 * 1024; // 10 МБ
-        if (file.size > maxSize) {
-          alert('Файл слишком большой. Максимальный размер: 10 МБ');
-          e.target.value = '';
+        // Преобразуем данные согласно маппингу
+        const mappedContacts = tempImportData.map(row => {
+          const contact = {};
+          Object.keys(mapping).forEach(colIdx => {
+            const field = mapping[colIdx];
+            const value = row[colIdx];
+            if(value) contact[field] = String(value).trim();
+          });
+          return contact;
+        }).filter(c => c.name || c.phone || c.company);
+
+        if (mappedContacts.length === 0) {
+          alert('Нет данных для импорта. Убедитесь, что сопоставлены правильные колонки.');
           return;
         }
 
-        // Отправляем файл на сервер
+        // Создаем новый Excel файл с правильными заголовками
+        const newHeaders = ['name', 'company', 'phone', 'inn', 'email', 'tags', 'responsible', 'stage', 'notes'];
+        const newRows = mappedContacts.map(contact => {
+          return newHeaders.map(header => {
+            const value = contact[header] || '';
+            // Обрабатываем теги как строку
+            if (header === 'tags' && Array.isArray(contact[header])) {
+              return contact[header].join(', ');
+            }
+            return value;
+          });
+        });
+
+        // Создаем новый workbook
+        const wb = XLSX.utils.book_new();
+        const ws = XLSX.utils.aoa_to_sheet([newHeaders, ...newRows]);
+        XLSX.utils.book_append_sheet(wb, ws, 'Contacts');
+        
+        // Конвертируем в blob
+        const wbout = XLSX.write(wb, {bookType:'xlsx', type:'array'});
+        const blob = new Blob([wbout], {type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+        
+        // Создаем файл из blob
+        const mappedFile = new File([blob], tempImportFile?.name || 'mapped_contacts.xlsx', {
+          type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+        });
+
+        // Закрываем модальное окно
+        document.getElementById('importMappingModal').classList.remove('show');
+
+        // Показываем индикатор загрузки
+        const uploadBtn = el('uploadBtn');
+        const originalText = uploadBtn?.innerHTML;
+        if (uploadBtn) {
+          uploadBtn.disabled = true;
+          uploadBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Загрузка...';
+        }
+
+        // Отправляем преобразованный файл на сервер
         try {
           const formData = new FormData();
-          formData.append('file', file);
-
-          // Показываем индикатор загрузки
-          const uploadBtn = el('uploadBtn');
-          const originalText = uploadBtn?.innerHTML;
-          if (uploadBtn) {
-            uploadBtn.disabled = true;
-            uploadBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Загрузка...';
-          }
+          formData.append('file', mappedFile);
 
           console.log('📤 Отправка файла на API:', `${API_BASE_URL}/api/contacts/import`);
           const response = await fetch(`${API_BASE_URL}/api/contacts/import`, {
@@ -1499,7 +1586,8 @@ document.addEventListener('DOMContentLoaded', () => {
           const result = await response.json();
           
           // Очищаем поле ввода
-          e.target.value = '';
+          const uploadInput = el('uploadInput');
+          if (uploadInput) uploadInput.value = '';
           
           // Показываем результат
           if (result.success) {
@@ -1531,14 +1619,138 @@ document.addEventListener('DOMContentLoaded', () => {
         } catch (error) {
           console.error('Ошибка загрузки файла:', error);
           alert('Ошибка загрузки файла: ' + error.message);
-          e.target.value = '';
           
           // Восстанавливаем кнопку
-          const uploadBtn = el('uploadBtn');
           if (uploadBtn) {
             uploadBtn.disabled = false;
-            uploadBtn.innerHTML = '<i class="fas fa-upload"></i> Загрузить';
+            uploadBtn.innerHTML = originalText || '<i class="fas fa-upload"></i> Загрузить';
           }
+        }
+
+        // Очищаем временные данные
+        tempImportData = [];
+        tempImportHeaders = [];
+        tempImportFile = null;
+      } catch(err) {
+        console.error('Ошибка импорта:', err);
+        alert('Ошибка: ' + err.message);
+      }
+    };
+
+    async function ingestContacts(list){
+      // Импорт теперь происходит через API, поэтому эта функция больше не используется напрямую
+      // Но оставляем для совместимости с существующим кодом
+      // После импорта через API нужно перезагрузить контакты
+      try {
+        window.contactsData = await loadContactsFromAPI();
+        window.contactsData.forEach(c => { c.stage = normalizeStage(c.stage); });
+        window.filtered = window.contactsData.slice();
+        refreshFilterOptions();
+        applyFilters();
+        try{ renderPageNumbers(); } catch(e){}
+      } catch (error) {
+        console.error('Ошибка перезагрузки контактов после импорта:', error);
+      }
+    }
+
+    if (uploadInput) {
+      uploadInput.addEventListener('change', async function(e){
+        console.log('🔄 Обработчик загрузки файла вызван (с маппингом колонок)');
+        const file = e.target.files[0];
+        if(!file) return;
+
+        // Проверка типа файла для безопасности
+        const allowedTypes = ['application/vnd.ms-excel', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', 'text/csv', 'application/csv'];
+        const allowedExtensions = ['.xls', '.xlsx', '.csv'];
+        const fileName = file.name.toLowerCase();
+        const fileExtension = fileName.substring(fileName.lastIndexOf('.'));
+        
+        if (!allowedTypes.includes(file.type) && !allowedExtensions.includes(fileExtension)) {
+          alert('Неподдерживаемый тип файла. Разрешены только файлы Excel (.xls, .xlsx) и CSV (.csv)');
+          e.target.value = '';
+          return;
+        }
+
+        // Проверка размера файла (максимум 10 МБ)
+        const maxSize = 10 * 1024 * 1024; // 10 МБ
+        if (file.size > maxSize) {
+          alert('Файл слишком большой. Максимальный размер: 10 МБ');
+          e.target.value = '';
+          return;
+        }
+
+        // Читаем файл и показываем модальное окно маппинга
+        try {
+          const reader = new FileReader();
+          reader.onload = function(ev){
+            try {
+              const data = new Uint8Array(ev.target.result);
+              const workbook = XLSX.read(data, {type:'array'});
+              const sheet = workbook.Sheets[workbook.SheetNames[0]];
+              const rows = XLSX.utils.sheet_to_json(sheet, {header:1, defval:''});
+
+              if(!rows || rows.length < 2){
+                alert('Файл пустой или содержит меньше 2 строк');
+                e.target.value = '';
+                return;
+              }
+
+              // Сохраняем данные для последующей обработки
+              tempImportHeaders = rows[0];
+              tempImportData = rows.slice(1);
+              tempImportFile = file; // Сохраняем файл для последующей отправки
+              
+              // Показываем модальное окно маппинга
+              window.showMappingModal(tempImportHeaders, tempImportData.slice(0, 3));
+            } catch(err) {
+              // Если не Excel, пробуем как CSV
+              try {
+                const text = new TextDecoder('utf-8').decode(ev.target.result);
+                const lines = text.replace(/\r\n/g,'\n').replace(/\r/g,'\n').split('\n').filter(l=>l.trim().length);
+                if(lines.length < 2){
+                  alert('Файл пустой или содержит меньше 2 строк');
+                  e.target.value = '';
+                  return;
+                }
+                
+                const first = lines[0];
+                const delim = (first.split(';').length > first.split(',').length) ? ';' : ',';
+                const parseLine = (line)=>{
+                  const out = [];
+                  let cur = '';
+                  let inQ = false;
+                  for(let i=0;i<line.length;i++){
+                    const ch = line[i];
+                    if(ch === '"'){
+                      if(inQ && line[i+1] === '"'){ cur += '"'; i++; }
+                      else inQ = !inQ;
+                    } else if(ch === delim && !inQ){
+                      out.push(cur);
+                      cur = '';
+                    } else {
+                      cur += ch;
+                    }
+                  }
+                  out.push(cur);
+                  return out.map(v=>String(v).trim());
+                };
+                
+                tempImportHeaders = parseLine(lines[0]);
+                tempImportData = lines.slice(1).map(parseLine);
+                tempImportFile = file;
+                
+                window.showMappingModal(tempImportHeaders, tempImportData.slice(0, 3));
+              } catch(csvErr) {
+                alert('Ошибка чтения файла: ' + err.message);
+                e.target.value = '';
+              }
+            }
+          };
+          reader.readAsArrayBuffer(file);
+        } catch (error) {
+          console.error('Ошибка чтения файла:', error);
+          alert('Ошибка чтения файла: ' + error.message);
+          e.target.value = '';
         }
       });
     }
