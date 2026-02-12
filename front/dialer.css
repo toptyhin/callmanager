@@ -1,0 +1,2246 @@
+:root {
+  --header-h: 72px;
+  /* Цветовая палитра - более мягкие тона */
+  --bg: #f0f4f8;
+  --card: rgba(255, 255, 255, 0.85);
+  --surface: rgba(255, 255, 255, 0.7);
+  --border: rgba(203, 213, 225, 0.4);
+  --border-hover: rgba(148, 163, 184, 0.6);
+  --muted: #64748b;
+  --text: #1e293b;
+  --text-light: #475569;
+  --primary: #4f46e5;
+  --primary-dark: #4338ca;
+  --primary-light: #a5b4fc;
+  --success: #10b981;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+  --gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  --gradient-secondary: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+  
+  /* Тёмная тема */
+  --dark-bg: #0f172a;
+  --dark-card: rgba(30, 41, 59, 0.85);
+  --dark-surface: rgba(30, 41, 59, 0.7);
+  --dark-border: rgba(71, 85, 105, 0.4);
+  --dark-text: #f1f5f9;
+  --dark-text-light: #cbd5e1;
+  --dark-muted: #94a3b8;
+  
+  /* Тени */
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05);
+  --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+  --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.02);
+  --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 10px 10px -5px rgba(0, 0, 0, 0.02);
+  --shadow-xl: 0 25px 50px -12px rgba(0, 0, 0, 0.08);
+  
+  /* Скругления */
+  --radius-sm: 8px;
+  --radius: 12px;
+  --radius-md: 16px;
+  --radius-lg: 20px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+  
+  /* Анимации */
+  --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Базовые стили */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow: hidden; /* Убираем скролл у всей страницы */
+
+  overflow-x: hidden; /* prevent horizontal overflow */
+}
+
+/* GLASSMORPHISM ФОН */
+body {
+  background: 
+    radial-gradient(circle at 0% 0%, rgba(102, 126, 234, 0.08) 0%, transparent 50%),
+    radial-gradient(circle at 100% 0%, rgba(245, 147, 251, 0.08) 0%, transparent 50%),
+    radial-gradient(circle at 50% 100%, rgba(16, 185, 129, 0.08) 0%, transparent 50%),
+    var(--bg);
+  color: var(--text);
+  transition: all var(--transition);
+  font-size: 15px;
+  position: relative;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    linear-gradient(45deg, rgba(102, 126, 234, 0.03) 0%, transparent 50%),
+    linear-gradient(135deg, rgba(245, 147, 251, 0.03) 0%, transparent 50%),
+    linear-gradient(225deg, rgba(16, 185, 129, 0.03) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+body.dark-theme {
+  --bg: #0f172a;
+  --card: rgba(30, 41, 59, 0.85);
+  --surface: rgba(30, 41, 59, 0.7);
+  --border: rgba(71, 85, 105, 0.4);
+  --text: #f1f5f9;
+  --text-light: #cbd5e1;
+  --muted: #94a3b8;
+  background: 
+    radial-gradient(circle at 0% 0%, rgba(102, 126, 234, 0.12) 0%, transparent 50%),
+    radial-gradient(circle at 100% 0%, rgba(245, 147, 251, 0.12) 0%, transparent 50%),
+    radial-gradient(circle at 50% 100%, rgba(16, 185, 129, 0.12) 0%, transparent 50%),
+    var(--bg);
+}
+
+/* Top Navigation - GLASS STYLE */
+.topbar {
+  height: 72px;
+  display: flex;
+  align-items: center;
+  padding: 0 32px;
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.05);
+  flex-shrink: 0; /* Не сжимаем верхнюю панель */
+}
+
+body.dark-theme .topbar {
+  background: rgba(15, 23, 42, 0.8);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-weight: 800;
+  font-size: 20px;
+  color: var(--primary);
+  text-decoration: none;
+}
+
+.brand-logo {
+  width: 40px;
+  height: 40px;
+  background: var(--gradient);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 800;
+  font-size: 20px;
+  box-shadow: var(--shadow-md);
+}
+
+.nav-container {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.nav {
+  display: flex;
+  gap: 4px;
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(10px);
+  padding: 4px;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 
+    inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    var(--shadow-sm);
+}
+
+body.dark-theme .nav {
+  background: rgba(30, 41, 59, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.nav a {
+  text-decoration: none;
+  color: var(--text-light);
+  font-size: 14px;
+  font-weight: 600;
+  padding: 10px 20px;
+  border-radius: var(--radius);
+  transition: all var(--transition-fast);
+  position: relative;
+}
+
+.nav a:hover {
+  color: var(--primary);
+  background: rgba(79, 70, 229, 0.1);
+}
+
+.nav a.active {
+  color: white;
+  background: var(--gradient);
+  font-weight: 700;
+  box-shadow: var(--shadow);
+}
+
+.nav a.active::after {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  left: 20%;
+  right: 20%;
+  height: 3px;
+  background: white;
+  border-radius: var(--radius-full);
+  opacity: 0.8;
+}
+
+/* Пользовательский блок */
+.user-section {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  position: relative;
+}
+
+.kpi-badge {
+  padding: 8px 16px;
+  background: rgba(79, 70, 229, 0.1);
+  color: var(--primary);
+  border-radius: var(--radius-full);
+  font-size: 13px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(79, 70, 229, 0.2);
+  box-shadow: var(--shadow-sm);
+}
+
+.kpi-badge:hover {
+  background: rgba(79, 70, 229, 0.15);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow);
+}
+
+.user-dropdown {
+  position: relative;
+}
+
+.user-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-full);
+  background: var(--gradient);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 700;
+  font-size: 18px;
+  cursor: pointer;
+  transition: all var(--transition);
+  border: 3px solid rgba(255, 255, 255, 0.8);
+  box-shadow: var(--shadow-md);
+}
+
+body.dark-theme .user-avatar {
+  border-color: rgba(30, 41, 59, 0.8);
+}
+
+.user-avatar:hover {
+  transform: scale(1.08);
+  box-shadow: var(--shadow-lg);
+}
+
+.user-menu {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  margin-top: 12px;
+  width: 240px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xl);
+  padding: 12px;
+  display: none;
+  z-index: 1000;
+  backdrop-filter: blur(20px);
+  animation: fadeIn 0.2s ease;
+}
+
+.user-menu.show {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.user-menu-item {
+  width: 100%;
+  padding: 12px 16px;
+  border: none;
+  background: transparent;
+  text-align: left;
+  font-size: 14px;
+  color: var(--text);
+  cursor: pointer;
+  border-radius: var(--radius);
+  transition: all var(--transition-fast);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.user-menu-item:hover {
+  background: rgba(79, 70, 229, 0.1);
+  color: var(--primary);
+}
+
+.user-menu-divider {
+  height: 1px;
+  background: var(--border);
+  margin: 8px 0;
+}
+
+/* Main Container - ВАЖНОЕ ИЗМЕНЕНИЕ */
+.container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 20px 32px; /* Уменьшил отступы сверху и снизу */
+  gap: 24px; /* Уменьшил промежутки */
+  max-width: 100%;
+  margin: 0;
+  width: 100%;
+  overflow-y: auto; /* Оставляем скролл только внутри контейнера если нужно */
+  scrollbar-gutter: stable;
+  max-height: calc(100vh - 72px); /* Ограничиваем высоту */
+
+  overflow-x: hidden;
+}
+
+/* Welcome Hero - GLASS EFFECT */
+.welcome-hero {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: var(--radius-xl);
+  padding: 32px 40px; /* Уменьшил отступы */
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto 28px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 
+    var(--shadow-xl),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  min-height: auto; /* Убрал фиксированную высоту */
+}
+
+body.dark-theme .welcome-hero {
+  background: rgba(30, 41, 59, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.welcome-hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: var(--gradient);
+  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+}
+
+.welcome-hero::after {
+  content: '';
+  position: absolute;
+  top: -100px;
+  right: -100px;
+  width: 300px;
+  height: 300px;
+  background: var(--gradient-secondary);
+  opacity: 0.1;
+  border-radius: 50%;
+  z-index: -1;
+}
+
+.welcome-hero h1 {
+  font-size: 28px; /* Уменьшил размер заголовка */
+  font-weight: 800;
+  margin-bottom: 12px; /* Уменьшил отступ */
+  color: var(--text);
+  letter-spacing: -0.02em;
+  background: linear-gradient(135deg, var(--text) 0%, var(--primary) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+body.dark-theme .welcome-hero h1 {
+  background: linear-gradient(135deg, var(--dark-text) 0%, var(--primary-light) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.welcome-hero p {
+  font-size: 15px; /* Уменьшил размер текста */
+  color: var(--muted);
+  line-height: 1.6;
+  margin: 0 auto;
+  max-width: 600px;
+  opacity: 0.9;
+}
+
+/* Quick Actions - GLASS CARDS */
+.quick-actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+  gap: 24px; /* Уменьшил промежуток */
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.quick-card {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: var(--radius-xl);
+  padding: 28px; /* Уменьшил отступы */
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 
+    var(--shadow-lg),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  min-height: auto; /* Убрал фиксированную высоту */
+}
+
+body.dark-theme .quick-card {
+  background: rgba(30, 41, 59, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.quick-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  border-color: var(--primary);
+  box-shadow: 
+    var(--shadow-xl),
+    0 20px 40px rgba(79, 70, 229, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.quick-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, 
+    rgba(102, 126, 234, 0.05) 0%,
+    rgba(245, 147, 251, 0.05) 100%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: -1;
+}
+
+.quick-card:hover::before {
+  opacity: 1;
+}
+
+.quick-card-icon {
+  width: 64px; /* Уменьшил размер иконки */
+  height: 64px;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(10px);
+  border-radius: var(--radius-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--primary);
+  font-size: 24px; /* Уменьшил размер иконки */
+  margin: 0 auto 20px; /* Уменьшил отступ */
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow: var(--shadow-md);
+}
+
+body.dark-theme .quick-card-icon {
+  background: rgba(30, 41, 59, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.quick-card:hover .quick-card-icon {
+  background: var(--gradient);
+  color: white;
+  transform: scale(1.1) rotate(5deg);
+  border-color: transparent;
+  box-shadow: var(--shadow-lg);
+}
+
+.quick-card-title {
+  font-size: 20px; /* Уменьшил размер заголовка */
+  font-weight: 800;
+  color: var(--text);
+  margin-bottom: 12px; /* Уменьшил отступ */
+  text-align: center;
+}
+
+.quick-card-desc {
+  font-size: 14px; /* Уменьшил размер текста */
+  color: var(--muted);
+  line-height: 1.6;
+  text-align: center;
+  opacity: 0.9;
+}
+
+/* Efficiency Section */
+.efficiency-section {
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.section-title {
+  font-size: 22px; /* Уменьшил размер заголовка */
+  font-weight: 800;
+  color: var(--text);
+  margin-bottom: 24px; /* Уменьшил отступ */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  position: relative;
+  padding-bottom: 16px; /* Уменьшил отступ */
+  text-align: center;
+}
+
+.section-title::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 4px;
+  background: var(--gradient);
+  border-radius: var(--radius-full);
+}
+
+.date-badge {
+  display: inline-block;
+  padding: 6px 16px;
+  background: rgba(79, 70, 229, 0.1);
+  color: var(--primary);
+  border-radius: var(--radius-full);
+  font-size: 13px;
+  font-weight: 700;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(79, 70, 229, 0.2);
+  box-shadow: var(--shadow-sm);
+}
+
+/* ОДИНАКОВАЯ ВЫСОТА И ШИРИНА ДЛЯ ВСЕХ БЛОКОВ */
+.efficiency-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr); /* 4 одинаковых колонки */
+  gap: 16px; /* Уменьшил промежуток */
+  align-items: stretch; /* Растягиваем по высоте */
+}
+
+/* ВСЕ БЛОКИ ОДИНАКОВОГО РАЗМЕРА */
+.metric-card {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: var(--radius-xl);
+  padding: 20px; /* Уменьшил отступы */
+  position: relative;
+  transition: all 0.3s ease;
+  box-shadow: 
+    var(--shadow-md),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  height: 100%; /* Занимает всю высоту ячейки */
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between; /* Распределяем контент равномерно */
+  min-height: 240px; /* Уменьшил минимальную высоту */
+}
+
+body.dark-theme .metric-card {
+  background: rgba(30, 41, 59, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.metric-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(79, 70, 229, 0.4);
+  box-shadow: 
+    var(--shadow-lg),
+    0 12px 24px rgba(79, 70, 229, 0.1);
+}
+
+/* Фиксируем размер заголовка */
+.metric-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 16px; /* Уменьшил отступ */
+  min-height: 40px; /* Уменьшил высоту заголовка */
+}
+
+.metric-title {
+  font-size: 13px; /* Уменьшил размер шрифта */
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  line-height: 1.3;
+  flex: 1;
+}
+
+.metric-icon {
+  width: 40px; /* Уменьшил размер */
+  height: 40px;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(10px);
+  border-radius: var(--radius);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--primary);
+  font-size: 16px; /* Уменьшил размер иконки */
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow: var(--shadow-sm);
+  flex-shrink: 0;
+}
+
+body.dark-theme .metric-icon {
+  background: rgba(30, 41, 59, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Фиксируем размер значения */
+.metric-content {
+  margin-bottom: 16px; /* Уменьшил отступ */
+  min-height: 100px; /* Уменьшил высоту */
+}
+
+.metric-value {
+  font-size: 28px; /* Уменьшил размер цифр */
+  font-weight: 900;
+  color: var(--text);
+  margin-bottom: 10px; /* Уменьшил отступ */
+  line-height: 1;
+  background: linear-gradient(135deg, var(--text) 0%, var(--primary) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  min-height: 32px; /* Уменьшил высоту для цифр */
+}
+
+body.dark-theme .metric-value {
+  background: linear-gradient(135deg, var(--dark-text) 0%, var(--primary-light) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.metric-change {
+  font-size: 13px; /* Уменьшил размер шрифта */
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px; /* Уменьшил отступы */
+  background: rgba(16, 185, 129, 0.1);
+  border-radius: var(--radius);
+  width: fit-content;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(16, 185, 129, 0.2);
+  box-shadow: var(--shadow-sm);
+  min-height: 32px; /* Уменьшил высоту */
+}
+
+.metric-change.positive {
+  color: var(--success);
+  background: rgba(16, 185, 129, 0.1);
+  border-color: rgba(16, 185, 129, 0.2);
+}
+
+.metric-change.negative {
+  color: var(--danger);
+  background: rgba(239, 68, 68, 0.1);
+  border-color: rgba(239, 68, 68, 0.2);
+}
+
+/* Progress Bar - фиксированная высота */
+.progress-container {
+  margin-top: auto; /* Прижимаем к низу */
+  padding-top: 16px; /* Уменьшил отступ */
+  border-top: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+body.dark-theme .progress-container {
+  border-top-color: rgba(255, 255, 255, 0.05);
+}
+
+.progress-bar {
+  height: 6px; /* Уменьшил высоту */
+  background: rgba(0, 0, 0, 0.05);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  margin-bottom: 10px; /* Уменьшил отступ */
+  backdrop-filter: blur(10px);
+}
+
+body.dark-theme .progress-bar {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--gradient);
+  border-radius: var(--radius-full);
+  transition: width 0.6s ease;
+  box-shadow: 0 2px 8px rgba(102, 126, 234, 0.4);
+}
+
+.metric-target {
+  font-size: 12px; /* Уменьшил размер шрифта */
+  color: var(--muted);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 600;
+}
+
+.target-label {
+  opacity: 0.8;
+}
+
+.target-value {
+  color: var(--primary);
+  font-weight: 800;
+}
+
+/* Utility Classes */
+.icon {
+  width: 18px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Убрал скроллбар из контейнера */
+.container::-webkit-scrollbar {
+  display: none;
+}
+
+.container {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .efficiency-grid {
+    grid-template-columns: repeat(2, 1fr); /* 2 колонки на планшетах */
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 16px 24px; /* Уменьшил отступы для мобильных */
+    gap: 20px;
+  }
+  
+  .welcome-hero {
+    padding: 24px 20px; /* Уменьшил отступы */
+  }
+  
+  .welcome-hero h1 {
+    font-size: 24px;
+  }
+  
+  .quick-actions {
+    grid-template-columns: 1fr;
+  }
+  
+  .efficiency-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+  
+  .topbar {
+    padding: 0 24px;
+    height: 64px;
+  }
+  
+  .nav a {
+    padding: 8px 12px; /* Уменьшил отступы в навигации */
+    font-size: 12px;
+  }
+  
+  .metric-content {
+    min-height: 90px;
+  }
+  
+  .metric-value {
+    font-size: 24px;
+  }
+  
+  .quick-card {
+    padding: 20px;
+  }
+  
+  .section-title {
+    font-size: 18px;
+    margin-bottom: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .efficiency-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .welcome-hero {
+    padding: 20px 16px;
+  }
+  
+  .welcome-hero h1 {
+    font-size: 22px;
+  }
+  
+  .quick-card {
+    padding: 20px;
+  }
+  
+  .container {
+    padding: 12px 16px;
+    gap: 16px;
+  }
+  
+  .metric-card {
+    padding: 16px;
+    min-height: 200px;
+  }
+}
+
+/* Анимация появления */
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-slide-up {
+  animation: slideUp 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  opacity: 0;
+}
+
+.delay-1 { animation-delay: 0.1s; }
+.delay-2 { animation-delay: 0.2s; }
+.delay-3 { animation-delay: 0.3s; }
+.delay-4 { animation-delay: 0.4s; }
+.delay-5 { animation-delay: 0.5s; }
+
+/* === SPA PAGES + DIALER === */
+[data-page-section] { width: 100%; }
+.dialer-header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  width:100%;
+  margin:0 0 18px;
+}
+.dialer-title{ font-size:24px; font-weight:900; letter-spacing:-0.02em; }
+.dialer-subtitle{ color:var(--muted); margin-top:6px; }
+.dialer-actions{
+  display:flex;
+  gap:10px;
+  align-items:center;
+  flex-wrap: wrap;
+  justify-content:flex-end;
+}
+.dialer-search{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 1px solid rgba(226,232,240,.9);
+  background: rgba(255,255,255,.75);
+  backdrop-filter: blur(10px);
+  min-width: 320px;
+}
+.dialer-search i{
+  color: rgba(71,85,105,.75);
+  font-size: 14px;
+}
+.top-search{
+  border: none;
+  outline: none;
+  background: transparent;
+  width: 100%;
+  font-size: 14px;
+  color: #0f172a;
+}
+.dialer-actions .btn{
+  border-radius: 14px;
+  padding: 10px 14px;
+  font-weight: 700;
+  border: 1px solid rgba(226,232,240,.9);
+  background: rgba(255,255,255,.75);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 10px 30px rgba(2,6,23,.06);
+  transition: transform .12s ease, box-shadow .12s ease, background .12s ease;
+}
+
+.btn:disabled{
+  opacity: .55;
+  cursor: not-allowed;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+/* Contacts: duplicates modal modern cards */
+.dup-group{
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px;
+  background: rgba(255,255,255,.65);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 10px 30px rgba(2,6,23,.06);
+}
+.dup-group-head{ display:flex; justify-content:space-between; gap:10px; align-items:center; }
+.dup-group-title{ font-weight: 800; }
+.dup-group-count{ color: var(--muted); font-size: 13px; }
+.dup-group-list{ margin-top:10px; display:grid; gap:8px; }
+.dup-item{
+  display:flex; gap:10px; align-items:flex-start;
+  padding: 10px 12px;
+  border: 1px solid rgba(203,213,225,.55);
+  border-radius: 12px;
+  cursor: pointer;
+  background: rgba(255,255,255,.55);
+}
+.dup-item:hover{ background: rgba(255,255,255,.75); }
+.dup-item input{ margin-top: 3px; }
+.dup-item-main{ flex:1; }
+.dup-item-name{ font-weight: 800; }
+.dup-item-sub{ margin-top: 2px; font-size: 12.5px; }
+.dup-group-actions{ display:flex; gap:10px; justify-content:flex-end; margin-top:12px; flex-wrap:wrap; }
+.dialer-actions .btn:hover{
+  transform: translateY(-1px);
+  box-shadow: 0 14px 40px rgba(2,6,23,.10);
+  background: rgba(255,255,255,.90);
+}
+.dialer-actions .btn:active{
+  transform: translateY(0px);
+}
+
+.btn{
+  border:0; cursor:pointer; border-radius: var(--radius);
+  padding:10px 14px; font-weight:700; font-size:14px;
+  display:inline-flex; align-items:center; gap:10px;
+  transition: all var(--transition-fast);
+  backdrop-filter: blur(10px);
+}
+.btn-small{ padding:8px 10px; font-size:13px; }
+.btn-primary{
+  color:white; background: var(--gradient);
+  box-shadow: var(--shadow);
+}
+.btn-primary:hover{ transform: translateY(-1px); box-shadow: var(--shadow-md); }
+.btn-secondary{
+  background: rgba(255,255,255,0.7);
+  border: 1px solid rgba(255,255,255,0.4);
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+}
+body.dark-theme .btn-secondary{
+  background: rgba(30,41,59,0.7);
+  border-color: rgba(255,255,255,0.08);
+  color: var(--text);
+}
+.btn-secondary:hover{ transform: translateY(-1px); box-shadow: var(--shadow); }
+
+ .dialer-layout{
+  display:grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 340px);
+  gap: 24px;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  align-items: start;
+}
+
+/* Fix: prevent grid overflow (table min-width shouldn't push filters off-screen) */
+.dialer-layout > *{ min-width: 0; }
+
+/* Filters: always on the right, scroll inside the panel, never "go out" of viewport */
+.filters-card{
+  align-self: start;
+}
+
+/* Responsive: on narrow screens stack blocks */
+@media (max-width: 980px){
+  .dialer-layout{ grid-template-columns: 1fr; }
+  .filters-card{
+    position: relative;
+    top: auto;
+    max-height: none;
+    overflow: visible;
+  }
+}
+.filters-card, .table-card, .placeholder-card{
+  background: rgba(255,255,255,0.7);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255,255,255,0.35);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
+  padding: 18px;
+}
+
+.table-card { min-height: 500px; will-change: contents; }
+.contacts-table { table-layout: fixed; width: 100%; }
+.filters-card { position: sticky; top: 20px; }
+body.dark-theme .filters-card,
+body.dark-theme .table-card,
+body.dark-theme .placeholder-card{
+  background: rgba(30,41,59,0.7);
+  border-color: rgba(255,255,255,0.08);
+}
+
+.filters-title, .table-title, .placeholder-title{
+  font-weight:900; display:flex; gap:10px; align-items:center;
+  margin-bottom: 14px;
+}
+.field-label{ display:block; margin: 10px 0 6px; color: var(--muted); font-weight:700; font-size:12px; text-transform:uppercase; letter-spacing: .08em; }
+.field{
+  width:100%; padding:10px 12px; border-radius: var(--radius);
+  border:1px solid var(--border);
+  background: rgba(255,255,255,0.8);
+  color: var(--text);
+  outline:none;
+}
+body.dark-theme .field{
+  background: rgba(15,23,42,0.35);
+  border-color: rgba(255,255,255,0.08);
+  color: var(--text);
+}
+.field:focus{ border-color: rgba(79,70,229,0.45); box-shadow: 0 0 0 3px rgba(79,70,229,0.12); }
+.field-small{ padding:8px 10px; }
+
+.checks{ margin-top: 10px; display:flex; flex-direction:column; gap:10px; }
+.check{ display:flex; gap:10px; align-items:center; color: var(--text-light); font-weight:600; }
+.check input{ appearance:none; width:18px; height:18px; border-radius:6px; border:1.5px solid rgba(148,163,184,0.55); background:#fff; display:inline-grid; place-content:center; cursor:pointer; }
+.check input::after{ content:""; width:10px; height:10px; transform:scale(0); transition:120ms transform ease; border-radius:3px; background: var(--primary); }
+.check input:checked{ border-color: var(--primary); }
+.check input:checked::after{ transform:scale(1); }
+
+.filters-meta{ margin-top: 14px; display:flex; justify-content:space-between; align-items:center; }
+.muted{ color: var(--muted); }
+.pager{ margin-top: 14px; display:flex; gap:8px; align-items:center; }
+
+.table-head{ display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom: 10px; }
+
+.table-tools{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+.table-footer{ margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(148,163,184,0.25); display:flex; justify-content:space-between; align-items:center; gap:12px; }
+.table-footer .pager{ margin-top: 0; }
+.table-footer .filters-meta{ margin-top: 0; }
+.table-footer .field-small{ min-width:72px; }
+
+.table-wrap{ overflow:auto; border-radius: var(--radius-lg); border:1px solid rgba(255,255,255,0.35); padding: 6px; box-sizing: border-box; }
+body.dark-theme .table-wrap{ border-color: rgba(255,255,255,0.08); }
+
+
+/* Contacts table – more readable spacing */
+.contacts-table{
+  width:100%;
+  border-collapse: collapse;
+  min-width: 980px;
+}
+.contacts-table thead th{
+  text-align:left;
+  font-size:11px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: rgba(71,85,105,.85);
+  padding: 12px 14px;
+  border-bottom: 1px solid rgba(226,232,240,.9);
+  background: rgba(255,255,255,.55);
+  backdrop-filter: blur(10px);
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+.contacts-table tbody td{
+  padding: 14px 14px;
+  border-bottom: 1px solid rgba(226,232,240,.7);
+  vertical-align: middle;
+  font-size: 14px;
+}
+.contacts-table tbody tr{
+  transition: background .15s ease;
+  cursor: pointer;
+}
+.contacts-table tbody tr:hover{
+  background: rgba(79,70,229,.06);
+}
+.contacts-table tbody tr:last-child td{
+  border-bottom: none;
+}
+
+.cell{ line-height: 1.15; }
+.cell-main{ font-weight: 700; color: #0f172a; }
+.cell-sub{
+  margin-top: 6px;
+  font-size: 12px;
+  color: rgba(71,85,105,.75);
+  font-weight: 600;
+}
+.mono{ font-variant-numeric: tabular-nums; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; }
+.contacts-table thead th{
+  text-align:left;
+  font-size:12px;
+  text-transform:uppercase;
+  letter-spacing:.08em;
+  padding: 12px 14px;
+  color: var(--muted);
+  background: rgba(255,255,255,0.6);
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+body.dark-theme .contacts-table thead th{ background: rgba(15,23,42,0.35); }
+
+.contacts-table tbody tr{
+  background: rgba(255,255,255,0.85);
+  cursor:pointer;
+  transition: all var(--transition-fast);
+}
+body.dark-theme .contacts-table tbody tr{
+  background: rgba(15,23,42,0.35);
+}
+
+.contacts-table tbody td{
+  padding: 14px 14px;
+  border-top: none;
+  vertical-align: middle;
+}
+
+/* rounded rows (apply on first/last cell) */
+.contacts-table tbody tr td:first-child{ border-top-left-radius: 12px; border-bottom-left-radius: 12px; }
+.contacts-table tbody tr td:last-child{ border-top-right-radius: 12px; border-bottom-right-radius: 12px; }
+
+.contacts-table tbody tr:hover{
+  background: rgba(79,70,229,0.08);
+  box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+}
+.tag{
+  display:inline-flex; padding: 4px 10px; border-radius: var(--radius-full);
+  font-size:12px; font-weight:700; margin-right:6px;
+  background: rgba(79,70,229,0.10); color: var(--primary);
+  border: 1px solid rgba(79,70,229,0.18);
+  white-space: nowrap;
+}
+.stage-pill{ margin-left: -4px;
+  display:inline-flex; align-items:center; gap:8px;
+  padding: 6px 10px; border-radius: var(--radius-full);
+  font-size:12px; font-weight:800;
+  border: 1px solid rgba(255,255,255,0.35);
+  background: rgba(255,255,255,0.6);
+}
+body.dark-theme .stage-pill{ background: rgba(15,23,42,0.35); border-color: rgba(255,255,255,0.08); }
+.dot{ width:8px; height:8px; border-radius: 999px; background: var(--muted); }
+.dot.new{ background: var(--primary); }
+.dot.called{ background: #94a3b8; }
+.dot.kp{ background: var(--warning); }
+.dot.success{ background: var(--success); }
+.dot.refused{ background: var(--danger); }
+
+/* Dropdown */
+.dropdown{ position:relative; }
+.dropdown-menu{
+  position:absolute; right:0; top: calc(100% + 10px);
+  min-width: 220px;
+  background: var(--card);
+  border:1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xl);
+  padding: 8px;
+  display:none;
+  z-index: 50;
+  backdrop-filter: blur(20px);
+}
+.dropdown-menu.show{ display:block; }
+.dropdown-item{
+  width:100%; text-align:left; border:0; background: transparent;
+  padding: 10px 12px; border-radius: var(--radius);
+  cursor:pointer; font-weight:700; color: var(--text);
+}
+.dropdown-item:hover{ background: rgba(79,70,229,0.10); color: var(--primary); }
+.dropdown-divider{ height:1px; background: var(--border); margin: 6px 0; }
+
+/* Modal */
+.modal{ position:fixed; inset:0; display:none; z-index: 2000; align-items:center; justify-content:center; }
+.modal.show{ display:block; }
+.modal-backdrop{ position:absolute; inset:0; background: rgba(15,23,42,0.55); backdrop-filter: blur(6px); }
+.modal-panel{
+  position:relative;
+  max-width: 980px; margin: 56px auto; padding: 18px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-xl);
+  backdrop-filter: blur(20px);
+}
+body.dark-theme .modal-panel{ background: rgba(30,41,59,0.85); }
+  
+/* Duplicates modal (Contacts) */
+.modal-panel.modal-duplicates{
+  padding: 0;
+  overflow: hidden;
+}
+.modal-panel.modal-duplicates .modal-top{
+  padding: 18px 18px 14px;
+  background: linear-gradient(135deg, rgba(124,58,237,0.14), rgba(14,165,233,0.10));
+  border-bottom: 1px solid rgba(148,163,184,0.16);
+}
+body:not(.dark-theme) .modal-panel.modal-duplicates .modal-top{
+  background: linear-gradient(135deg, rgba(124,58,237,0.12), rgba(14,165,233,0.08));
+}
+.modal-panel.modal-duplicates .modal-card{
+  margin-top: 0;
+  border: 0;
+  background: transparent;
+  padding: 18px;
+}
+.dup-head{
+  display:flex; align-items:flex-start; justify-content:space-between; gap:12px;
+}
+.dup-pill{
+  align-self:flex-start;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: rgba(148,163,184,0.10);
+  border: 1px solid rgba(148,163,184,0.18);
+  color: var(--muted);
+  font-size: 12px;
+  white-space: nowrap;
+}
+.dup-empty{
+  margin-top: 14px;
+  padding: 18px;
+  border-radius: var(--radius-xl);
+  border: 1px dashed rgba(148,163,184,0.22);
+  background: rgba(2,6,23,0.06);
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:6px;
+}
+.dup-empty-icon{
+  width: 36px; height: 36px; border-radius: 12px;
+  display:grid; place-items:center;
+  background: rgba(34,197,94,0.16);
+  border: 1px solid rgba(34,197,94,0.28);
+  color: rgba(22,163,74,1);
+  font-weight: 900;
+}
+.dup-list{
+  margin-top: 12px;
+  display: grid;
+  gap: 12px;
+}
+.dup-group{
+  border-radius: var(--radius-xl);
+  border: 1px solid rgba(148,163,184,0.18);
+  background: rgba(148,163,184,0.06);
+  padding: 14px;
+}
+.dup-group-top{
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+  margin-bottom: 10px;
+}
+.dup-key{
+  font-weight: 800;
+  display:flex; align-items:center; gap:10px;
+}
+.dup-tag{
+  padding: 4px 10px; border-radius: 999px;
+  border: 1px solid rgba(124,58,237,0.30);
+  background: rgba(124,58,237,0.12);
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 700;
+}
+.dup-actions{
+  display:flex; gap:10px; align-items:center; flex-wrap:wrap;
+}
+.dup-row{
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+  padding: 10px 10px;
+  border-radius: var(--radius-lg);
+  background: rgba(2,6,23,0.04);
+  border: 1px solid rgba(148,163,184,0.12);
+  margin-top: 8px;
+}
+.dup-left{ display:flex; align-items:center; gap:10px; }
+.dup-radio{
+  width: 18px; height: 18px;
+  accent-color: #7c3aed;
+}
+.dup-meta{ display:flex; flex-direction:column; gap:2px; }
+.dup-meta .muted{ font-size: 12px; }
+
+.modal-content{
+  position:relative;
+  max-width: 980px; margin: 56px auto; padding: 18px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-xl);
+  backdrop-filter: blur(20px);
+  z-index: 1;
+}
+body.dark-theme .modal-content{ background: rgba(30,41,59,0.85); }
+.modal-top{ display:flex; justify-content:space-between; align-items:flex-start; gap: 12px; }
+.modal-title{ font-size:20px; font-weight:900; }
+.modal-sub{ color: var(--muted); margin-top:4px; }
+.modal-grid{ margin-top: 14px; display:grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.modal-card{
+  padding: 14px; border-radius: var(--radius-lg);
+  border: 1px solid rgba(255,255,255,0.35);
+  background: rgba(255,255,255,0.55);
+}
+body.dark-theme .modal-card{ background: rgba(15,23,42,0.35); border-color: rgba(255,255,255,0.08); }
+.mini-title{ font-weight:900; margin-bottom: 10px; }
+.kv{ display:flex; justify-content:space-between; gap: 10px; padding: 8px 0; border-top: 1px solid rgba(0,0,0,0.05); }
+.kv:first-of-type{ border-top:0; }
+body.dark-theme .kv{ border-top-color: rgba(255,255,255,0.06); }
+body.dark-theme .cell-main { color: var(--dark-text); }
+body.dark-theme .cell-sub { color: var(--dark-muted); opacity: 0.7; }
+body.dark-theme .tag { background: rgba(79,70,229,0.2); color: var(--primary-light); border-color: rgba(79,70,229,0.3); }
+body.dark-theme .stage-pill { background: rgba(30,41,59,0.9); color: var(--dark-text); border-color: rgba(255,255,255,0.1); }
+body.dark-theme .contacts-table tbody td { color: var(--dark-text); border-bottom-color: rgba(255,255,255,0.05); }
+body.dark-theme .mono { color: var(--dark-text-light); }
+
+.modal-cta{ display:flex; gap: 10px; margin-top: 10px; }
+
+@media (max-width: 1024px){
+  .dialer-layout{ grid-template-columns: 1fr; }
+  .contacts-table{ min-width: 860px; }
+  .modal-grid{ grid-template-columns: 1fr; }
+  .modal-panel{ margin: 24px 14px; }
+}
+
+
+/* =========================
+   MVP polish v6.2 (styles only)
+   ========================= */
+
+/* Buttons: cleaner, more "SaaS" */
+.btn{
+  height: 40px;
+  padding: 0 14px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  letter-spacing: .01em;
+}
+.btn i{ font-size: 14px; opacity:.9; }
+.btn-secondary{
+  background: rgba(255,255,255,.85);
+  border: 1px solid rgba(226,232,240,.95);
+  box-shadow: 0 10px 26px rgba(2,6,23,.06);
+}
+.btn-secondary:hover{
+  background: rgba(255,255,255,.95);
+  box-shadow: 0 16px 40px rgba(2,6,23,.10);
+}
+.btn-primary{
+  border: none;
+}
+
+/* Top search in toolbar */
+.dialer-search{
+  height: 40px;
+  border-radius: 12px;
+  border: 1px solid rgba(226,232,240,.95);
+  background: rgba(255,255,255,.75);
+  box-shadow: 0 10px 26px rgba(2,6,23,.05);
+}
+.top-search{
+  height: 40px;
+  padding: 0 14px 0 34px;
+  font-weight: 700;
+  color: var(--text);
+}
+.dialer-search i{ opacity:.55; }
+
+/* Filters card: spacing + hierarchy */
+.filters-card{
+  padding: 18px 18px 16px;
+  background: rgba(255,255,255,.80);
+  border: 1px solid rgba(226,232,240,.95);
+  box-shadow: 0 18px 60px rgba(2,6,23,.08);
+}
+.filters-title{
+  font-size: 15px;
+  font-weight: 900;
+  margin-bottom: 14px;
+}
+.field-label{
+  margin: 14px 0 8px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+/* Inputs/selects: modern focus + custom select arrow */
+.field{
+  height: 40px;
+  border-radius: 12px;
+  background: rgba(255,255,255,.90);
+  border: 1px solid rgba(226,232,240,.95);
+  box-shadow: 0 10px 26px rgba(2,6,23,.04);
+  font-weight: 700;
+}
+.field:focus{
+  border-color: rgba(99,102,241,.55);
+  box-shadow: 0 0 0 4px rgba(99,102,241,.14), 0 10px 26px rgba(2,6,23,.06);
+}
+select.field{
+  appearance: none;
+  padding-right: 40px;
+  background-image:
+    linear-gradient(45deg, transparent 50%, rgba(100,116,139,.9) 50%),
+    linear-gradient(135deg, rgba(100,116,139,.9) 50%, transparent 50%),
+    linear-gradient(to right, transparent, transparent);
+  background-position:
+    calc(100% - 18px) 17px,
+    calc(100% - 12px) 17px,
+    0 0;
+  background-size: 6px 6px, 6px 6px, 100% 100%;
+  background-repeat: no-repeat;
+}
+
+/* Checkboxes: better look + larger hit area */
+.checks{
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px dashed rgba(226,232,240,.95);
+  gap: 12px;
+}
+.check{
+  gap: 12px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: rgba(255,255,255,.55);
+  border: 1px solid rgba(226,232,240,.70);
+  transition: background .12s ease, box-shadow .12s ease, transform .12s ease;
+}
+.check:hover{
+  background: rgba(255,255,255,.75);
+  box-shadow: 0 10px 26px rgba(2,6,23,.06);
+  transform: translateY(-1px);
+}
+.check input{
+  width: 20px;
+  height: 20px;
+  border-radius: 7px;
+  border: 1.5px solid rgba(148,163,184,.9);
+  background: rgba(255,255,255,.9);
+  box-shadow: inset 0 1px 0 rgba(2,6,23,.04);
+}
+.check input::after{
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+.check input:focus-visible{
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(99,102,241,.14), inset 0 1px 0 rgba(2,6,23,.04);
+  border-color: rgba(99,102,241,.55);
+}
+
+/* Table: clearer separation without "big gaps" */
+.data-table{
+  border-collapse: separate;
+  border-spacing: 0;
+}
+.data-table thead th{
+  font-size: 11px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.data-table tbody tr{
+  transition: background .12s ease, box-shadow .12s ease;
+}
+.data-table tbody tr:hover{
+  background: rgba(99,102,241,.06);
+  box-shadow: inset 0 0 0 1px rgba(99,102,241,.10);
+}
+.data-table tbody td{
+  border-bottom: 1px solid rgba(226,232,240,.75);
+}
+
+/* =========================
+   Dialer card view (in-page)
+   ========================= */
+#dialerCardView{ display:none; }
+.dialer-card-layout{
+  display:grid;
+  grid-template-columns: 320px minmax(0,1fr) 340px;
+  gap:16px;
+  align-items:stretch;
+}
+.dialer-panel{
+  background: rgba(255,255,255,0.75);
+  border: 1px solid rgba(148,163,184,0.28);
+  border-radius: 18px;
+  box-shadow: 0 18px 60px rgba(2,6,23,0.08);
+  overflow:hidden;
+  min-width: 0; /* important: allow grid item to shrink (prevents page overflow) */
+}
+.dialer-panel .panel-head{
+  padding:14px 14px 10px;
+  border-bottom:1px solid rgba(148,163,184,0.22);
+  display:flex; align-items:center; justify-content:space-between;
+}
+.dialer-panel .panel-title{ font-weight:900; }
+.dialer-panel .panel-body{ padding:14px; }
+
+/* ===== Fix: Dialer center panel should not "jump" when switching tabs ===== */
+#page-dialer{
+  display:flex;
+  flex-direction:column;
+  /* container has 20px top/bottom padding; reserve it so the card layout can size predictably */
+  min-height: calc(100vh - var(--header-h) - 40px);
+  min-width: 0;
+}
+#dialerCardView{
+  flex: 1 1 auto;
+  min-height: 0;
+}
+.dialer-card-layout{
+  height: 100%;
+  min-height: 0;
+}
+.dialer-card-layout > .dialer-panel{
+  min-height: 0;
+}
+.dialer-panel--center{
+  display:flex;
+  flex-direction:column;
+  min-height: 0;
+}
+.dialer-panel--center .tabs{
+  flex: 0 0 auto;
+}
+.dialer-panel--center .dialer-panel-body{
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+}
+.dialer-panel--center .tab-pane{
+  height: 100%;
+}
+.dialer-panel--center .timeline{
+  min-height: 0;
+}
+
+.back-btn{
+  display:inline-flex; align-items:center; gap:10px;
+  height:40px; padding:0 14px;
+  border-radius:12px;
+  border:1px solid rgba(226,232,240,.95);
+  background: rgba(255,255,255,.85);
+  box-shadow: 0 10px 26px rgba(2,6,23,.06);
+  cursor:pointer;
+  font-weight:800;
+}
+.back-btn:hover{ background: rgba(255,255,255,.95); box-shadow: 0 16px 40px rgba(2,6,23,.10); }
+.call-primary{
+  width:100%;
+  justify-content:center;
+  height:44px;
+  border-radius:14px;
+  font-weight:900;
+}
+.profile-top{ display:flex; flex-direction:column; gap:8px; }
+.profile-name{ font-size:18px; font-weight:950; }
+.profile-sub{ color:var(--muted); font-weight:700; }
+.profile-row{ display:flex; gap:10px; align-items:center; color:var(--muted); font-weight:700; font-size:13px; }
+.profile-row a{ color: var(--accent); text-decoration:none; font-weight:900; }
+.form-grid{ display:grid; grid-template-columns: 1fr 1fr; gap:10px; margin-top:12px; }
+.form-field{ display:flex; flex-direction:column; gap:6px; }
+.form-field .lbl{ font-size:11px; color:var(--muted); letter-spacing:.08em; text-transform:uppercase; font-weight:800; }
+.form-field input{
+  height:40px; border-radius:12px; border:1px solid rgba(226,232,240,.95);
+  background: rgba(255,255,255,.90);
+  padding:0 12px;
+  font-weight:800;
+  box-shadow: 0 10px 26px rgba(2,6,23,.04);
+}
+.form-field input:focus{ outline:none; border-color: rgba(99,102,241,.55); box-shadow: 0 0 0 4px rgba(99,102,241,.14), 0 10px 26px rgba(2,6,23,.06); }
+.tabs{ display:flex; gap:10px; padding:12px 14px; border-bottom:1px solid rgba(148,163,184,0.22); }
+.tab{
+  height:36px; padding:0 12px; border-radius:12px;
+  border:1px solid rgba(226,232,240,.95);
+  background: rgba(255,255,255,.70);
+  font-weight:900; cursor:pointer;
+}
+.tab.active{ background: rgba(99,102,241,.10); border-color: rgba(99,102,241,.25); color: var(--accent); }
+.timeline{ padding:14px; display:flex; flex-direction:column; gap:10px; min-height:260px; }
+.event{
+  background: rgba(255,255,255,.75);
+  border:1px solid rgba(226,232,240,.85);
+  border-radius:14px;
+  padding:12px 12px;
+  box-shadow: 0 10px 26px rgba(2,6,23,.05);
+}
+.event .t{ font-weight:950; }
+.event .d{ margin-top:6px; color:var(--muted); font-weight:700; font-size:13px; }
+.event.primary{
+  background: rgba(99,102,241,.92);
+  border-color: rgba(99,102,241,.92);
+  color:#fff;
+}
+.event.primary .d{ color: rgba(255,255,255,.9); }
+.stage-row{ display:flex; align-items:center; justify-content:space-between; gap:10px; padding:12px 14px; border-top:1px solid rgba(148,163,184,0.22); }
+.stage-row select{ height:40px; border-radius:12px; border:1px solid rgba(226,232,240,.95); padding:0 12px; font-weight:900; background: rgba(255,255,255,.85); }
+.result-box{ padding:14px; border-top:1px solid rgba(148,163,184,0.22); }
+.result-box textarea{
+  width:100%;
+  min-height:120px;
+  border-radius:14px;
+  border:1px solid rgba(226,232,240,.95);
+  background: rgba(255,255,255,.85);
+  padding:12px;
+  font-weight:700;
+  resize:vertical;
+}
+.result-actions{ display:flex; gap:10px; justify-content:space-between; padding:14px; }
+.result-actions .left{ display:flex; gap:10px; }
+.step-list{ padding:14px; display:flex; flex-direction:column; gap:12px; }
+.step{
+  border:1px solid rgba(226,232,240,.85);
+  background: rgba(255,255,255,.65);
+  border-radius:16px;
+  padding:12px;
+}
+.step.active{ border-color: rgba(99,102,241,.35); box-shadow: 0 12px 30px rgba(99,102,241,.10); }
+.step-top{ display:flex; align-items:center; justify-content:space-between; gap:10px; }
+.step-badge{
+  width:26px; height:26px; border-radius:999px;
+  background: rgba(99,102,241,.12);
+  border:1px solid rgba(99,102,241,.25);
+  display:flex; align-items:center; justify-content:center;
+  font-weight:950; color: var(--accent);
+}
+.step-name{ font-weight:950; }
+.step-text{ margin-top:10px; color:var(--muted); font-weight:700; font-size:13px; line-height:1.35; }
+.mini-btn{
+  width:34px; height:34px; border-radius:10px;
+  border:1px solid rgba(226,232,240,.95);
+  background: rgba(255,255,255,.85);
+  cursor:pointer;
+}
+.mini-btn:hover{ background: rgba(255,255,255,.95); }
+.task-modal .modal-content{ max-width:520px; }
+.task-grid{ display:grid; grid-template-columns: 1fr 1fr; gap:10px; }
+
+
+.modal.open{display:flex;}
+
+/* ===== Responsive: prevent right sidebar from going off-screen ===== */
+@media (max-width: 1400px){
+  .dialer-layout{ grid-template-columns: minmax(0,1fr) minmax(260px, 300px); }
+  .dialer-card-layout{ grid-template-columns: 300px minmax(0,1fr) 300px; }
+}
+@media (max-width: 1100px){
+  .dialer-layout{ grid-template-columns: 1fr; }
+  .filters-card{ position: static; }
+}
+
+
+/* Fix: remove stray background title "Прозвон" on the left */
+.dialer-watermark,
+.page-watermark,
+.page-title--ghost,
+.dialer-title-ghost{
+  display:none !important;
+}
+/* If some legacy title is absolutely positioned, hide it */
+.dialer-title.page-title,
+.page-title.dialer-title{
+  display:none !important;
+}
+
+
+/* Fix: keep phone numbers on one line in the table */
+.contacts-table td:nth-child(4),
+.contacts-table td.phone,
+.contacts-table .phone-cell{
+  white-space: nowrap;
+  word-break: keep-all;
+  font-variant-numeric: tabular-nums;
+}
+/* Slightly reduce phone font on small widths to avoid wrapping */
+@media (max-width: 1200px){
+  .contacts-table td:nth-child(4),
+  .contacts-table td.phone,
+  .contacts-table .phone-cell{ font-size: 13px; }
+}
+
+
+/* Fix: keep Stage (Этап) column neat and single-line */
+.contacts-table th:nth-child(6),
+.contacts-table td:nth-child(6){
+  white-space: nowrap;
+  vertical-align: middle;
+}
+/* Prevent stage pill from wrapping internally */
+.contacts-table td:nth-child(6) .badge,
+.contacts-table td:nth-child(6) .status-badge,
+.contacts-table td:nth-child(6) .stage-badge{
+  white-space: nowrap;
+}
+
+  /* Fix для длинных названий тегов */
+  .tag {
+    white-space: normal !important;
+    max-width: 180px;
+    word-break: break-word;
+    display: inline-block;
+    line-height: 1.3;
+  }
+
+
+/* =========================
+   Cosmetic polish (CSS-only)
+   ========================= */
+
+/* Use screen height better, reduce empty top area */
+.container{
+  padding-top: 12px;
+  padding-bottom: 12px;
+  gap: 16px;
+}
+
+/* Dialer card view: occupy available height tightly */
+#dialerCardView{
+  position: relative;
+  padding-top: 44px; /* space for 'К базе' */
+}
+#dialerCardView > div:first-child{
+  /* wrapper of back button */
+  margin: 0 0 10px !important;
+}
+
+/* Back button: smaller and on the right (CSS-only reposition) */
+.back-btn{
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 10px;
+  font-weight: 800;
+}
+#backToList{
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  z-index: 50;
+}
+#dialerCardView .dialer-card-layout{
+  /* create space so the absolutely positioned back button doesn't overlap */
+  padding-top: 0;
+  margin-top: 0;
+}
+
+/* Panels: consistent framing and no overlap issues */
+.dialer-card-layout{
+  align-items: stretch;
+}
+.dialer-panel{
+  background: rgba(255,255,255,0.84);
+  border: 1px solid rgba(148,163,184,0.32);
+  box-shadow: 0 16px 44px rgba(2,6,23,.09);
+}
+.dialer-card-layout > .dialer-panel{
+  position: relative;
+  z-index: 1;
+}
+
+/* Left column: ensure all fields stay visible (scroll inside panel if needed) */
+.dialer-card-layout > aside.dialer-panel{
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  z-index: 3;
+}
+.dialer-card-layout > aside.dialer-panel .panel-body{
+  overflow: auto;
+  min-height: 0;
+  padding-bottom: 18px;
+}
+
+/* Center panel: tighten top padding so content starts higher */
+.dialer-panel--center .tabs{
+  padding: 10px 12px;
+}
+.dialer-panel--center .dialer-panel-body{
+  padding: 12px;
+}
+
+/* Buttons: modern blue, wider, with soft shadows */
+.btn{
+  border-radius: 14px;
+  font-weight: 900;
+  height: 44px;
+  padding: 0 16px;
+  letter-spacing: .1px;
+}
+.btn.btn-primary{
+  background: linear-gradient(180deg, rgba(59,130,246,1) 0%, rgba(37,99,235,1) 100%);
+  border: 1px solid rgba(37,99,235,.75);
+  box-shadow: 0 14px 32px rgba(37,99,235,.22), 0 2px 0 rgba(255,255,255,.35) inset;
+}
+.btn.btn-primary:hover{
+  filter: brightness(1.03);
+  transform: translateY(-1px);
+}
+.btn.btn-primary:active{
+  transform: translateY(0);
+  box-shadow: 0 10px 22px rgba(37,99,235,.22), 0 1px 0 rgba(255,255,255,.25) inset;
+}
+
+/* Secondary buttons: blue outline + subtle fill (fits the same system) */
+.btn.btn-secondary{
+  background: rgba(59,130,246,.08);
+  border: 1px solid rgba(59,130,246,.28);
+  color: rgba(29,78,216,.95);
+  box-shadow: 0 10px 24px rgba(37,99,235,.10);
+}
+.btn.btn-secondary:hover{
+  background: rgba(59,130,246,.12);
+  transform: translateY(-1px);
+}
+.btn.btn-secondary:active{
+  transform: translateY(0);
+}
+
+/* Make the bottom action bar look more "product" */
+.result-actions{
+  gap: 12px;
+}
+.result-actions .left{
+  display:flex;
+  gap: 10px;
+}
+#nextContact{
+  min-width: 170px;
+}
+
+/* Reduce excessive whitespace in the center between blocks */
+.stage-row{
+  margin-top: 12px;
+  margin-bottom: 10px;
+}
+.result-box{
+  margin-bottom: 10px;
+}
+
+/* Right column steps: slightly denser */
+.steps .step{
+  border-radius: 16px;
+}
+
+
+
+/* ===== STYLEPOLISH v2 (buttons slimmer + left column fixed + sticky bottom actions) ===== */
+
+/* 1) Overall dialer card grid: more predictable columns */
+.dialer-card-layout{
+  grid-template-columns: 340px minmax(0, 1fr) 360px !important;
+  align-items: stretch !important;
+  gap: 14px !important;
+}
+
+/* 2) Left profile panel: fixed width + full height + scroll inside body */
+.dialer-card-layout > aside.dialer-panel{
+  width: 340px !important;
+  min-width: 340px !important;
+  max-width: 340px !important;
+  height: calc(100vh - 72px - 34px) !important; /* header + page paddings */
+}
+.dialer-card-layout > aside.dialer-panel .panel-body{
+  overflow: auto !important;
+  min-height: 0 !important;
+  padding-bottom: 18px !important;
+}
+
+/* Make two-column form grid always fit */
+.dialer-card-layout > aside.dialer-panel .form-grid{
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 10px 10px !important;
+}
+.dialer-card-layout > aside.dialer-panel .form-field{
+  min-width: 0 !important;
+}
+.dialer-card-layout > aside.dialer-panel .form-field input{
+  min-width: 0 !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+/* 3) Center panel: lock height and allow internal scroll; keep bottom actions visible */
+.dialer-panel--center{
+  height: calc(100vh - 72px - 34px) !important;
+  min-height: 0 !important;
+}
+.dialer-panel--center .dialer-panel-body{
+  overflow-y: auto !important;
+  min-height: 0 !important;
+  padding-bottom: 84px !important; /* space for sticky actions */
+}
+
+/* Sticky bottom action bar (task/save/next) */
+.result-actions{
+  position: sticky !important;
+  bottom: 10px !important;
+  z-index: 5 !important;
+  background: rgba(255,255,255,.86) !important;
+  backdrop-filter: blur(10px) !important;
+  border: 1px solid rgba(120,140,180,.18) !important;
+  box-shadow: 0 10px 28px rgba(20,40,80,.10) !important;
+  border-radius: 14px !important;
+  padding: 10px 12px !important;
+  margin-top: 12px !important;
+}
+
+/* 4) Buttons: slimmer + more modern */
+.result-actions .btn{
+  height: 40px !important;
+  padding: 0 14px !important;
+  border-radius: 12px !important;
+  font-weight: 700 !important;
+  letter-spacing: .1px !important;
+}
+.result-actions .btn i{ margin-right: 8px !important; }
+
+.result-actions .btn.btn-primary{
+  box-shadow: 0 10px 24px rgba(35,90,220,.18) !important;
+}
+.result-actions .btn.btn-secondary{
+  box-shadow: none !important;
+  border: 1px solid rgba(35,90,220,.20) !important;
+  background: rgba(240,246,255,.9) !important;
+}
+
+/* "К базе" small and on the right (already done earlier, keep) */
+#backToList{
+  font-size: 12px !important;
+  padding: 6px 10px !important;
+  z-index: 50 !important;
+}
+
+/* ===== Card view: no outer scroll, scroll only inside timeline/chat ===== */
+#dialerCardView{
+  height: calc(100vh - var(--header-h) - 24px);
+  overflow: hidden;
+}
+#dialerCardView .dialer-card-layout{
+  height: 100%;
+  min-height: 0;
+}
+#dialerCardView .dialer-panel{
+  min-height: 0;
+}
+#dialerCardView .dialer-panel--center{
+  min-height: 0;
+}
+#dialerCardView .dialer-panel--center .dialer-panel-body{
+  overflow: hidden; /* prevent whole center body from scrolling */
+}
+#dialerCardView .dialer-panel--center #cvTimeline{
+  overflow-y: auto;
+  max-height: 100%;
+}
+#dialerCardView .result-actions{
+  position: sticky !important;
+  bottom: 10px !important;
+  z-index: 10 !important;
+}
+
+/* ===== Card view: pin bottom actions, scroll only timeline ===== */
+#dialerCardView{ overflow: hidden; }
+#dialerCardView .dialer-panel--center{ position: relative; display:flex; flex-direction:column; min-height:0; }
+#dialerCardView .dialer-panel--center .tabs{ flex: 0 0 auto; }
+#dialerCardView .dialer-panel--center .dialer-panel-body{ flex: 1 1 auto; min-height:0; overflow:hidden; position: relative; }
+#dialerCardView .dialer-panel--center .tab-pane{ height:100%; min-height:0; }
+#dialerCardView .dialer-panel--center #tab-history{ height:100%; display:flex; flex-direction:column; min-height:0; }
+#dialerCardView .dialer-panel--center #cvTimeline{ flex: 1 1 auto; min-height:0; overflow-y:auto; padding-bottom: 86px; }
+
+/* Bottom actions fixed inside center panel */
+#dialerCardView .result-actions{
+  position: absolute !important;
+  left: 12px !important;
+  right: 12px !important;
+  bottom: 12px !important;
+  margin: 0 !important;
+  z-index: 20 !important;
+}
+
+/* ===== Card view layout fix (no outer scroll; bottom actions always visible) ===== */
+#dialerCardView{
+  height: calc(100vh - var(--header-h) - 16px) !important;
+  overflow: hidden !important;
+}
+
+#dialerCardView .dialer-card-layout{
+  height: 100% !important;
+  min-height: 0 !important;
+}
+
+#dialerCardView .dialer-panel--center{
+  height: 100% !important;
+  min-height: 0 !important;
+}
+
+#dialerCardView .dialer-panel--center .dialer-panel-body{
+  height: calc(100% - 54px) !important; /* minus tabs */
+  min-height: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: hidden !important;
+}
+
+#dialerCardView #tab-history{
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+#dialerCardView #cvTimeline{
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  overflow-y: auto !important;
+}
+
+/* keep stage/result/actions below and always visible */
+#dialerCardView .stage-row,
+#dialerCardView .result-box,
+#dialerCardView .result-actions{
+  flex: 0 0 auto !important;
+}
+
+#dialerCardView .result-actions{
+  margin-top: 10px !important;
+}
+
+/* ===== v5: eliminate last few px of card scroll (safe-area + tighter bottom bar) ===== */
+#dialerCardView{
+  height: calc(100vh - var(--header-h) - 8px) !important;
+}
+#dialerCardView .dialer-panel--center #cvTimeline{
+  /* keep last message visible above the bottom bar + phone safe area */
+  padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)) !important;
+}
+#dialerCardView .result-actions{
+  bottom: calc(8px + env(safe-area-inset-bottom, 0px)) !important;
+  padding: 8px 10px !important;
+}
+
+/* ===== v6: final layout fix — card view is fixed to viewport, no page scroll ===== */
+#dialerCardView{
+  position: fixed !important;
+  top: calc(var(--header-h) + 16px) !important;
+  left: 16px !important;
+  right: 16px !important;
+  bottom: 16px !important;
+  height: auto !important;            /* override vh math */
+  overflow: hidden !important;
+  z-index: 50 !important;
+}
+
+/* ensure inner layout stretches fully */
+#dialerCardView .dialer-card-layout{ height: 100% !important; min-height: 0 !important; }
+#dialerCardView .dialer-panel{ height: 100% !important; min-height: 0 !important; }
+#dialerCardView .dialer-panel--center{ height: 100% !important; min-height: 0 !important; }
+
+/* timeline keeps the only scroll */
+#dialerCardView .dialer-panel--center #cvTimeline{
+  max-height: none !important;
+}
+
+/* prevent any accidental outer scroll contribution */
+/* ===== v8: modern meta + numbered pagination ===== */
+.filters-meta{
+  display:flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+.filters-meta #pageInfo{ line-height: 1.25; }
+
+.pager{ display:flex; align-items:center; gap: 10px; flex-wrap: wrap; }
+.page-numbers{ display:flex; align-items:center; gap: 6px; }
+.page-numbers .pbtn{
+  min-width: 34px;
+  height: 34px;
+  padding: 0 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(35,90,220,.18);
+  background: rgba(255,255,255,.9);
+  cursor: pointer;
+  font-weight: 800;
+}
+.page-numbers .pbtn.active{
+  border-color: rgba(35,90,220,.45);
+  background: rgba(240,246,255,.95);
+}
+.page-numbers .dots{
+  padding: 0 6px;
+  opacity: .55;
+  font-weight: 900;
+}
+#firstPage, #lastPage{ display:none !important; }
+
+/* ===== v9: pager layout polish (keep arrows + page numbers on one line) ===== */
+.pager{ flex-wrap: nowrap !important; justify-content: flex-end; }
+.pager .btn-small{ height: 34px !important; padding: 0 10px !important; border-radius: 10px !important; }
+.pager #perPageSelect{ height: 34px !important; }
+
+/* ===== v13: card center layout + hide Notes tab + composer only in History ===== */
+#dialerCardView .dialer-panel--center{ display:flex; flex-direction:column; min-height:0; }
+#dialerCardView .dialer-panel--center .tabs{ flex:0 0 auto; }
+#dialerCardView .dialer-panel--center .dialer-panel-body{ flex:1 1 auto; min-height:0; overflow:hidden; }
+
+/* Tab panes fill available height */
+#dialerCardView .dialer-panel--center .tab-pane{ height:100%; min-height:0; }
+#dialerCardView .dialer-panel--center #tab-history{ height:100%; min-height:0; display:flex; flex-direction:column; }
+#dialerCardView .dialer-panel--center #cvTimeline{ flex:1 1 auto; min-height:0; overflow-y:auto; }
+
+/* Hide Notes tab everywhere (keep markup, but UI hides it) */
+#dialerCardView .tabs .tab[data-tab="notes"]{ display:none !important; }
+#dialerCardView #tab-notes{ display:none !important; }
+
+/* Result/composer sizing */
+#dialerCardView .dialer-panel--center .result-box textarea#cvResult{
+  width: 100%;
+  max-width: 980px;
+  margin: 0 auto;
+  min-height: 90px;
+}
+
+/* ===== v16: History timeline visible + composer not covered ===== */
+#dialerCardView .dialer-panel--center .dialer-panel-body{
+  overflow: hidden !important; /* prevent whole center from scrolling and covering composer */
+}
+#dialerCardView #cvTimeline{
+  overflow-y: auto !important;
+  max-height: none !important;
+}
+
+/* Force bottom actions to be in normal flow (avoid previous sticky/absolute overrides) */
+#dialerCardView .result-actions{
+  position: static !important;
+  left: auto !important;
+  right: auto !important;
+  bottom: auto !important;
+  top: auto !important;
+  z-index: auto !important;
+}
+
+/* Ensure result textarea stays above buttons */
+#dialerCardView .result-box{
+  padding-bottom: 6px !important;
+}
+
+/* ===== v17: list view no page scroll; internal table scroll ===== */
+html, body{ height: 100%; overflow: hidden; }
+
+#dialerListView{
+  position: fixed;
+  top: calc(var(--header-h) + 16px);
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  overflow: hidden;
+  z-index: 40;
+}
+#dialerListView .table-wrap{
+  overflow-y: auto;
+  max-height: calc(100% - 170px);
+}
+
+
+/* ===== vX: dialer list layout fix (footer/pagination always visible) ===== */
+#dialerListView .table-card{
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+#dialerListView .table-head{ flex: 0 0 auto; }
+#dialerListView .table-wrap{
+  flex: 1 1 auto;
+  max-height: none;        /* override calc-based max-height */
+  min-height: 0;           /* allow flex child to shrink properly */
+}
+#dialerListView .table-footer{
+  flex: 0 0 auto;
+  position: sticky;
+  bottom: 0;
+  background: rgba(16, 23, 36, 0.88);
+  backdrop-filter: blur(10px);
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
+#dialerListView .pager{ padding-top: 8px; }

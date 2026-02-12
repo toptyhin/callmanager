@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Дозвон — Проекты</title>
+  <link rel="stylesheet" href="dialer.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+</head>
+
+<body>
+
+  <!-- Top Navigation -->
+  <header class="topbar">
+    <a href="проекты.html" class="brand">
+      <div class="brand-logo">Д</div>
+      <span>Дозвон</span>
+    </a>
+
+    <div class="nav-container">
+      <nav class="nav">
+        <a data-page="projects" href="#projects" class="active">
+          <i class="fas fa-rocket icon"></i>
+          Проекты
+        </a>
+        <a data-page="dialer" href="#dialer">
+          <i class="fas fa-phone icon"></i>
+          Прозвон
+        </a>
+        <a data-page="contacts" href="#contacts">
+          <i class="fas fa-users icon"></i>
+          Контакты
+        </a>
+        <a data-page="reports" href="#reports">
+          <i class="fas fa-chart-bar icon"></i>
+          Отчёты
+        </a>
+        <a data-page="settings" href="#settings">
+          <i class="fas fa-cog icon"></i>
+          Настройки
+        </a>
+      </nav>
+    </div>
+
+    <div class="user-section">
+      <div class="kpi-badge" id="kpiBadge">
+        <i class="fas fa-chart-line"></i>
+        KPI 94%
+      </div>
+
+      <div class="user-dropdown">
+        <div class="user-avatar" id="userAvatar">
+          А
+        </div>
+        <div class="user-menu" id="userMenu">
+          <button class="user-menu-item">
+            <i class="fas fa-user-cog"></i>
+            Настройки
+          </button>
+          <button class="user-menu-item">
+            <i class="fas fa-wallet"></i>
+            Баланс
+          </button>
+          <button class="user-menu-item">
+            <i class="fas fa-users-cog"></i>
+            Доступы сотрудников
+          </button>
+          <button class="user-menu-item">
+            <i class="fas fa-plug"></i>
+            Интеграции
+          </button>
+          <div class="user-menu-divider"></div>
+          <button class="user-menu-item" id="themeToggle">
+            <i class="fas fa-moon"></i>
+            Тёмная тема
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container">
+    <section id="page-projects" data-page-section="projects">
+
+      <!-- Welcome Hero -->
+      <section class="welcome-hero animate-slide-up">
+        <h1>Добро пожаловать, Анна!</h1>
+        <p>Управляйте проектами, отслеживайте эффективность работы и переходите к прозвону в один клик. Все инструменты
+          для успешных сделок здесь.</p>
+      </section>
+
+      <!-- Quick Actions -->
+      <div class="quick-actions">
+        <div class="quick-card animate-slide-up delay-1" data-page-jump="dialer">
+          <div class="quick-card-icon">
+            <i class="fas fa-phone"></i>
+          </div>
+          <h3 class="quick-card-title">Начать прозвон</h3>
+          <p class="quick-card-desc">Перейти к прозвону контактов с предустановленными фильтрами для быстрого старта.
+            Сразу начинайте эффективную работу.</p>
+        </div>
+
+        <div class="quick-card animate-slide-up delay-2" onclick="window.location.href='отчеты.html'">
+          <div class="quick-card-icon">
+            <i class="fas fa-chart-bar"></i>
+          </div>
+          <h3 class="quick-card-title">Отчёты и аналитика</h3>
+          <p class="quick-card-desc">Анализируйте эффективность работы, смотрите статистику и метрики по проектам.
+            Принимайте решения на основе данных.</p>
+        </div>
+      </div>
+
+      <!-- Efficiency Section -->
+      <section class="efficiency-section">
+        <h2 class="section-title animate-slide-up delay-3">
+          <i class="fas fa-trophy"></i>
+          Ваша эффективность за вчера
+          <span class="date-badge">24 января 2026</span>
+        </h2>
+
+        <div class="efficiency-grid">
+          <div class="metric-card animate-slide-up delay-3">
+            <div class="metric-header">
+              <div class="metric-title">Конверсия звонков</div>
+              <div class="metric-icon">
+                <i class="fas fa-percentage"></i>
+              </div>
+            </div>
+            <div class="metric-content">
+              <div class="metric-value">42%</div>
+              <div class="metric-change positive">
+                <i class="fas fa-arrow-up"></i>
+                +8% за неделю
+              </div>
+            </div>
+            <div class="progress-container">
+              <div class="progress-bar">
+                <div class="progress-fill" style="width: 84%"></div>
+              </div>
+              <div class="metric-target">
+                <span class="target-label">Цель:</span>
+                <span class="target-value">50%</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="metric-card animate-slide-up delay-4">
+            <div class="metric-header">
+              <div class="metric-title">Звонков совершено</div>
+              <div class="metric-icon">
+                <i class="fas fa-phone"></i>
+              </div>
+            </div>
+            <div class="metric-content">
+              <div class="metric-value">47</div>
+              <div class="metric-change positive">
+                <i class="fas fa-arrow-up"></i>
+                +12 за неделю
+              </div>
+            </div>
+            <div class="progress-container">
+              <div class="progress-bar">
+                <div class="progress-fill" style="width: 94%"></div>
+              </div>
+              <div class="metric-target">
+                <span class="target-label">Цель:</span>
+                <span class="target-value">50 звонков</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="metric-card animate-slide-up delay-4">
+            <div class="metric-header">
+              <div class="metric-title">Успешных результатов</div>
+              <div class="metric-icon">
+                <i class="fas fa-check-circle"></i>
+              </div>
+            </div>
+            <div class="metric-content">
+              <div class="metric-value">18</div>
+              <div class="metric-change positive">
+                <i class="fas fa-arrow-up"></i>
+                +5 за неделю
+              </div>
+            </div>
+            <div class="progress-container">
+              <div class="progress-bar">
+                <div class="progress-fill" style="width: 72%"></div>
+              </div>
+              <div class="metric-target">
+                <span class="target-label">Цель:</span>
+                <span class="target-value">25 результатов</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="metric-card animate-slide-up delay-5">
+            <div class="metric-header">
+              <div class="metric-title">Время в разговорах</div>
+              <div class="metric-icon">
+                <i class="fas fa-clock"></i>
+              </div>
+            </div>
+            <div class="metric-content">
+              <div class="metric-value">2ч 15м</div>
+              <div class="metric-change negative">
+                <i class="fas fa-arrow-down"></i>
+                -25м за неделю
+              </div>
+            </div>
+            <div class="progress-container">
+              <div class="progress-bar">
+                <div class="progress-fill" style="width: 45%"></div>
+              </div>
+              <div class="metric-target">
+                <span class="target-label">Цель:</span>
+                <span class="target-value">5 часов</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </section>
+
+    <section id="page-dialer" data-page-section="dialer" style="display:none;">
+      <div class="dialer-header">
+        <div>
+
+        </div>
+
+
+        <div class="dialer-layout" id="dialerListView">
+          <section class="table-card">
+            <div class="table-head">
+              <div class="table-title"><i class="fas fa-database"></i> База контактов</div>
+
+              <div class="table-tools">
+                <div class="dialer-search">
+                  <i class="fas fa-search"></i>
+                  <input id="topSearchInput" class="top-search" placeholder="Поиск: телефон / ИНН / компания" />
+                </div>
+
+                <button class="btn btn-secondary" id="uploadBtn"><i class="fas fa-upload"></i> Загрузить</button>
+                <input type="file" id="uploadInput" accept=".csv,.xlsx" style="display:none" />
+                <div class="dropdown">
+                  <button class="btn btn-secondary" id="exportBtn"><i class="fas fa-file-export"></i> Экспорт</button>
+                  <div class="dropdown-menu" id="exportMenu">
+                    <button class="dropdown-item" data-export="filtered" data-format="csv">Отфильтрованные
+                      (CSV)</button>
+                    <button class="dropdown-item" data-export="filtered" data-format="xlsx">Отфильтрованные
+                      (Excel)</button>
+                    <div class="dropdown-divider"></div>
+                    <button class="dropdown-item" data-export="all" data-format="csv">Все (CSV)</button>
+                    <button class="dropdown-item" data-export="all" data-format="xlsx">Все (Excel)</button>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+            <div class="table-wrap">
+              <table class="contacts-table">
+                <thead>
+                  <tr>
+                    <th style="width:36px;"><input type="checkbox" id="selectAll"></th>
+                    <th>Контакт</th>
+                    <th>Компания</th>
+                    <th>Телефон</th>
+                    <th>ИНН</th>
+                    <th>Этап</th>
+                    <th>Теги</th>
+                    <th>Ответственный</th>
+                    <th>Последний контакт</th>
+                  </tr>
+                </thead>
+                <tbody id="contactsBody"></tbody>
+              </table>
+            </div>
+
+            <div class="table-footer">
+              <div class="filters-meta">
+                <div><span class="muted">Найдено контактов:</span> <span id="contactsCount">0</span></div>
+                <div class="muted" id="pageInfo">—</div>
+              </div>
+
+              <div class="pager">
+                <button class="btn btn-secondary btn-small" id="firstPage">«</button>
+                <button class="btn btn-secondary btn-small" id="prevPage">‹</button>
+                <div class="page-numbers" id="pageNumbers" aria-label="Страницы"></div>
+                <select class="field field-small" id="perPageSelect">
+                  <option value="10">10</option>
+                  <option value="20" selected>20</option>
+
+
+                  <option value="30">30</option>
+                </select>
+                <button class="btn btn-secondary btn-small" id="nextPage">›</button>
+                <button class="btn btn-secondary btn-small" id="lastPage">»</button>
+              </div>
+            </div>
+
+          </section>
+          <aside class="filters-card">
+            <div class="filters-title"><i class="fas fa-filter"></i> Фильтры</div>
+
+            <label class="field-label" for="stageFilter">Этап</label>
+            <select id="stageFilter" class="field"></select>
+
+            <label class="field-label" for="tagFilter">Тег</label>
+            <select id="tagFilter" class="field"></select>
+
+            <label class="field-label" for="responsibleFilter">Ответственный</label>
+            <select id="responsibleFilter" class="field"></select>
+
+            <div class="checks">
+              <label class="check">
+                <input type="checkbox" id="hideCalledReal">
+                <span>Скрыть прозвоненные</span>
+              </label>
+              <label class="check">
+                <input type="checkbox" id="onlyWithTasksReal">
+                <span>Только с задачами</span>
+              </label>
+              <label class="check">
+                <input type="checkbox" id="urgentOnlyReal">
+                <span>Срочные</span>
+              </label>
+            </div>
+          </aside>
+
+        </div>
+
+        <!-- Dialer Contact View (in-page) -->
+        <div id="dialerCardView">
+          <div style="margin: 6px 0 14px;">
+            <button class="back-btn" id="backToList"><i class="fas fa-arrow-left"></i> К базе</button>
+          </div>
+
+          <div class="dialer-card-layout">
+            <!-- Left: Profile -->
+            <aside class="dialer-panel">
+              <div class="panel-head">
+                <div class="panel-title" id="cvName">—</div>
+              </div>
+              <div class="panel-body">
+                <div class="profile-top">
+                  <div class="profile-sub" id="cvCompany">—</div>
+                  <div class="profile-row"><i class="fas fa-phone"></i> <a href="#" id="cvPhoneLink">—</a></div>
+                  <div class="profile-row"><i class="fas fa-map-marker-alt"></i> <span id="cvRegion">—</span> <span
+                      style="opacity:.6">•</span> <span id="cvTime">—</span></div>
+                </div>
+
+                <button class="btn btn-primary call-primary" id="callBtn"><i class="fas fa-phone"></i>
+                  Позвонить</button>
+
+                <div class="form-grid">
+                  <div class="form-field">
+                    <div class="lbl">Компания</div>
+                    <input id="cvCompanyInput" placeholder="—">
+                  </div>
+                  <div class="form-field">
+                    <div class="lbl">Фамилия</div>
+                    <input id="cvLastName" placeholder="—">
+                  </div>
+                  <div class="form-field">
+                    <div class="lbl">Имя</div>
+                    <input id="cvFirstName" placeholder="—">
+                  </div>
+                  <div class="form-field">
+                    <div class="lbl">Отчество</div>
+                    <input id="cvMiddleName" placeholder="—">
+                  </div>
+                  <div class="form-field">
+                    <div class="lbl">Регион</div>
+                    <input id="cvRegionInput" placeholder="—">
+                  </div>
+                  <div class="form-field">
+                    <div class="lbl">ИНН</div>
+                    <input id="cvInn" placeholder="—">
+                  </div>
+                  <div class="form-field" style="grid-column: span 2;">
+                    <div class="lbl">Должность</div>
+                    <input id="cvRole" placeholder="—">
+                  </div>
+                  <div class="form-field" style="grid-column: span 2;">
+                    <div class="lbl">Email</div>
+                    <input id="cvEmail" placeholder="—">
+                  </div>
+                  <div class="form-field" style="grid-column: span 2;">
+                    <div class="lbl">Сайт</div>
+                    <input id="cvSite" placeholder="—">
+                  </div>
+                  <div class="form-field" style="grid-column: span 2;">
+                    <div class="lbl">Адрес</div>
+                    <input id="cvAddress" placeholder="—">
+                  </div>
+                </div>
+              </div>
+            </aside>
+
+            <!-- Center: Work -->
+            <section class="dialer-panel dialer-panel--center">
+              <div class="tabs">
+                <button class="tab active" data-tab="history"><i class="fas fa-history"></i>&nbsp; История</button>
+                <button class="tab" data-tab="scripts"><i class="fas fa-comment-dots"></i>&nbsp; Возражения и
+                  скрипты</button>
+                <button class="tab" data-tab="notes"><i class="fas fa-sticky-note"></i>&nbsp; Заметки</button>
+                <div style="margin-left:auto;">
+                  <button class="btn btn-secondary" id="scrollToLatest"><i class="fas fa-arrow-down"></i> К
+                    последнему</button>
+                </div>
+              </div>
+
+              <div class="dialer-panel-body">
+                <div class="tab-pane" id="tab-history">
+                  <div class="timeline" id="cvTimeline"></div>
+                </div>
+
+                <div class="tab-pane" id="tab-scripts" style="display:none;">
+                  <div class="timeline">
+                    <div class="event">
+                      <div class="t">Быстрые скрипты</div>
+                      <div class="d">1) Представиться, назвать компанию, цель звонка. 2) Уточнить удобно ли говорить. 3)
+                        Задать 2–3 вопроса по потребности.</div>
+                    </div>
+                    <div class="event">
+                      <div class="t">Возражения</div>
+                      <div class="d"><b>«Не интересно»</b> → «Понял. Скажите, правильно ли я понимаю, что сейчас не
+                        актуально…»</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="tab-pane" id="tab-notes" style="display:none;">
+                  <div class="timeline">
+                    <div class="event">
+                      <div class="t">Заметки</div>
+                      <div class="d">
+                        <textarea id="cvNotes" placeholder="Пиши заметки по клиенту…"
+                          style="width:100%;min-height:180px;border-radius:14px;border:1px solid rgba(226,232,240,.95);padding:12px;font-weight:700;background:rgba(255,255,255,.85);"></textarea>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+
+              <div class="stage-row">
+                <div style="font-weight:900;color:var(--muted);">Текущий этап:</div>
+                <select id="cvStage" class="field">
+                  <option value="order">Заказ</option>
+                  <option value="kp_sent">Отправлено КП</option>
+                  <option value="lpr_found">Выявлен ЛПР</option>
+                  <option value="callback">Перезвон</option>
+                  <option value="bad_number">некорректный номер</option>
+                  <option value="reject">Отказ</option>
+                  <option value="client">Наш клиент</option>
+                </select>
+              </div>
+
+              <div class="result-box">
+                <textarea id="cvResult"
+                  placeholder="Опишите результат звонка: что обсудили, договорённости, следующий шаг…"></textarea>
+              </div>
+
+              <div class="result-actions">
+                <div class="left">
+                  <button class="btn btn-secondary" id="taskBtn"><i class="fas fa-calendar-plus"></i> Поставить
+                    задачу</button>
+                  <button class="btn btn-secondary" id="saveCall"><i class="fas fa-save"></i> Сохранить</button>
+                </div>
+                <button class="btn btn-primary" id="nextContact"><i class="fas fa-arrow-right"></i> Следующий</button>
+              </div>
+            </section>
+
+            <!-- Right: Stages of conversation -->
+            <aside class="dialer-panel">
+              <div class="panel-head">
+                <div class="panel-title">Этапы разговора</div>
+                <button class="mini-btn" id="addStepBtn" title="Добавить"><i class="fas fa-plus"></i></button>
+              </div>
+              <div class="step-list" id="cvSteps"></div>
+            </aside>
+          </div>
+        </div>
+
+    </section>
+
+    <section id="page-contacts" data-page-section="contacts" style="display:none;">
+      <div class="dialer-layout" id="contactsListView">
+        <section class="table-card">
+          <div class="table-head">
+            <div class="table-title"><i class="fas fa-address-book"></i> Контакты</div>
+
+            <div class="table-tools">
+              <div class="dialer-search">
+                <i class="fas fa-search"></i>
+                <input id="contactsTopSearchInput" class="top-search"
+                  placeholder="Поиск: телефон / ИНН / компания / ФИО" />
+              </div>
+
+              <div class="dropdown">
+                <button class="btn btn-secondary" id="contactsBulkBtn"><i class="fas fa-tasks"></i> Массовые
+                  действия</button>
+                <div class="dropdown-menu" id="contactsBulkMenu">
+                  <button class="dropdown-item" data-bulk="stage">Изменить этап</button>
+                  <button class="dropdown-item" data-bulk="tag">Добавить тег</button>
+                  <button class="dropdown-item" data-bulk="responsible">Назначить ответственного</button>
+                  <div class="dropdown-divider"></div>
+                  <button class="dropdown-item" data-bulk="delete" style="color: var(--danger);">Удалить
+                    выбранные</button>
+                </div>
+              </div>
+
+              <button class="btn btn-secondary" id="contactsDuplicatesBtn"><i class="fas fa-clone"></i> Дубли</button>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="contacts-table">
+              <thead>
+                <tr>
+                  <th style="width:36px;"><input type="checkbox" id="contactsSelectAll"></th>
+                  <th>Контакт</th>
+                  <th>Компания</th>
+                  <th>Телефон</th>
+                  <th>ИНН</th>
+                  <th>Этап</th>
+                  <th>Теги</th>
+                  <th>Ответственный</th>
+                  <th>Последний контакт</th>
+                </tr>
+              </thead>
+              <tbody id="contactsTableBody"></tbody>
+            </table>
+          </div>
+
+          <div class="table-footer">
+            <div class="filters-meta">
+              <div class="muted" id="contactsMetaLine">Показано <span id="contactsShownCount">0</span> из <span
+                  id="contactsTotalCount">0</span></div>
+            </div>
+
+            <div class="pager">
+              <button class="btn btn-secondary btn-small" id="contactsPrevPage">‹</button>
+              <div class="page-numbers" id="contactsPageNumbers" aria-label="Страницы"></div>
+              <select class="field field-small" id="contactsPerPageSelect">
+                <option value="10">10</option>
+                <option value="20" selected>20</option>
+                <option value="30">30</option>
+                <option value="50">50</option>
+              </select>
+              <button class="btn btn-secondary btn-small" id="contactsNextPage">›</button>
+            </div>
+          </div>
+        </section>
+
+        <aside class="filters-card">
+          <div class="filters-title"><i class="fas fa-filter"></i> Фильтры</div>
+
+          <label class="field-label" for="contactsStageFilter">Этап</label>
+          <select id="contactsStageFilter" class="field"></select>
+
+          <label class="field-label" for="contactsTagFilter">Тег</label>
+          <select id="contactsTagFilter" class="field"></select>
+
+          <label class="field-label" for="contactsResponsibleFilter">Ответственный</label>
+          <select id="contactsResponsibleFilter" class="field"></select>
+
+          <div class="checks">
+            <label class="check">
+              <input type="checkbox" id="contactsHideCalled">
+              <span>Скрыть прозвоненные</span>
+            </label>
+            <label class="check">
+              <input type="checkbox" id="contactsOnlyWithTasks">
+              <span>Только с задачами</span>
+            </label>
+            <label class="check">
+              <input type="checkbox" id="contactsUrgentOnly">
+              <span>Срочные</span>
+            </label>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Contact Card Modal -->
+    <div class="modal" id="contactModal" aria-hidden="true">
+      <div class="modal-backdrop" data-close="1"></div>
+      <div class="modal-panel">
+        <div class="modal-top">
+          <div>
+            <div class="modal-title" id="modalName">—</div>
+            <div class="modal-sub" id="modalCompany">—</div>
+          </div>
+          <div class="modal-actions">
+            <button class="btn btn-secondary" id="modalClose"><i class="fas fa-times"></i></button>
+          </div>
+        </div>
+
+        <div class="modal-grid">
+          <div class="modal-card">
+            <div class="mini-title">Контакты</div>
+            <div class="kv"><span class="muted">Телефон</span><span id="modalPhone">—</span></div>
+            <div class="kv"><span class="muted">ИНН</span><span id="modalInn">—</span></div>
+            <div class="kv"><span class="muted">Ответственный</span><span id="modalResp">—</span></div>
+            <div class="kv"><span class="muted">Этап</span><span id="modalStage">—</span></div>
+            <div class="kv"><span class="muted">Теги</span><span id="modalTags">—</span></div>
+          </div>
+
+          <div class="modal-card">
+            <div class="mini-title">Комментарий</div>
+            <textarea id="modalComment" class="field" style="min-height:120px; resize:vertical;"
+              placeholder="Оставь заметку по звонку..."></textarea>
+            <div class="modal-cta">
+              <button class="btn btn-primary" id="saveComment"><i class="fas fa-save"></i> Сохранить</button>
+              <button class="btn btn-secondary" id="nextContactFromComment"><i class="fas fa-arrow-right"></i>
+                Следующий</button>
+            </div>
+            <div class="muted" style="margin-top:10px;">*Телефонию подключим потом. Сейчас фокус — UX и стабильность.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Contacts Bulk Action Modal -->
+  <div class="modal" id="contactsBulkModal" aria-hidden="true">
+    <div class="modal-backdrop" data-close="1"></div>
+    <div class="modal-panel" style="max-width: 720px;">
+      <div class="modal-top">
+        <div>
+          <div class="modal-title" id="contactsBulkTitle">Массовые действия</div>
+          <div class="modal-sub" id="contactsBulkSub">Выбрано: 0</div>
+        </div>
+        <div class="modal-actions">
+          <button class="btn btn-secondary" id="contactsBulkClose"><i class="fas fa-times"></i></button>
+        </div>
+      </div>
+
+      <div class="modal-card">
+        <div class="mini-title" id="contactsBulkFormTitle">—</div>
+        <div class="muted" id="contactsBulkFormHint" style="margin-top:6px;">—</div>
+
+        <div style="margin-top:12px; display:grid; gap:10px;">
+          <div id="contactsBulkFieldWrap"></div>
+
+          <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:6px;">
+            <button class="btn btn-secondary" id="contactsBulkCancel">Отмена</button>
+            <button class="btn btn-primary" id="contactsBulkApply">Применить</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contacts Duplicates Modal -->
+  <div class="modal" id="contactsDuplicatesModal" aria-hidden="true">
+    <div class="modal-backdrop" data-close="1"></div>
+    <div class="modal-panel modal-duplicates" style="max-width: 980px;">
+      <div class="modal-top">
+        <div>
+          <div class="modal-title">Дубликаты</div>
+          <div class="modal-sub" id="contactsDuplicatesSub">—</div>
+        </div>
+        <div class="modal-actions">
+          <button class="btn btn-secondary" id="contactsDuplicatesClose"><i class="fas fa-times"></i></button>
+        </div>
+      </div>
+
+      <div class="modal-card">
+        <div class="dup-head">
+          <div>
+            <div class="mini-title">Группы дублей</div>
+            <div class="muted" style="margin-top:6px;">Телефон и ИНН нормализуются. Объединение сохраняет один контакт и
+              переносит теги/данные.</div>
+          </div>
+          <div class="dup-pill">Критерии: телефон • ИНН</div>
+        </div>
+
+        <div id="contactsDuplicatesEmpty" class="dup-empty" style="display:none;">
+          <div class="dup-empty-icon">✓</div>
+          <div style="font-weight:800; font-size:18px;">Дублей не найдено</div>
+          <div class="muted" style="margin-top:6px; max-width: 520px;">
+            Похоже, база чистая: совпадений по телефону/ИНН нет. Если нужно — расширим правила (ФИО+компания, e‑mail).
+          </div>
+        </div>
+
+        <div id="contactsDuplicatesList" class="dup-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Task Modal -->
+  <div class="modal task-modal" id="taskModal" aria-hidden="true">
+    <div class="modal-backdrop" data-close="1"></div>
+    <div class="modal-content">
+      <div class="modal-top">
+        <div>
+          <div class="modal-title">Поставить задачу</div>
+          <div class="modal-sub">Выберите дату и время. Задача привяжется к контакту.</div>
+        </div>
+        <div class="modal-actions">
+          <button class="btn btn-secondary" id="taskClose"><i class="fas fa-times"></i></button>
+        </div>
+      </div>
+
+      <div class="modal-grid" style="grid-template-columns: 1fr;">
+        <div class="modal-card">
+          <div class="task-grid">
+            <div class="form-field">
+              <div class="lbl">Дата</div>
+              <input type="date" id="taskDate">
+            </div>
+            <div class="form-field">
+              <div class="lbl">Время</div>
+              <input type="time" id="taskTime">
+            </div>
+          </div>
+          <div class="form-field" style="margin-top:10px;">
+            <div class="lbl">Комментарий</div>
+            <input id="taskText" placeholder="Например: перезвонить, отправить КП, уточнить документы…">
+          </div>
+
+          <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:14px;">
+            <button class="btn btn-secondary" id="taskCancel">Отмена</button>
+            <button class="btn btn-primary" id="taskSave"><i class="fas fa-check"></i> Создать</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Import Mapping Modal -->
+  <div class="modal" id="importMappingModal">
+    <div class="modal-backdrop" onclick="document.getElementById('importMappingModal').classList.remove('show')"></div>
+    <div class="modal-panel" style="max-width: 900px;">
+      <div class="modal-top">
+        <div>
+          <div class="modal-title">📊 Настройка импорта</div>
+          <div class="modal-sub">Укажите какая колонка соответствует какому полю</div>
+        </div>
+        <button class="btn btn-secondary"
+          onclick="document.getElementById('importMappingModal').classList.remove('show')">✕</button>
+      </div>
+
+      <div style="margin-top: 20px;">
+        <div style="padding: 12px; background: rgba(79,70,229,0.1); border-radius: 12px; margin-bottom: 16px;">
+          <strong>Превью первых 3 строк:</strong>
+        </div>
+        <div id="mappingPreview" style="overflow-x: auto; margin-bottom: 20px; max-height: 200px;">
+        </div>
+
+        <div style="padding: 12px; background: rgba(79,70,229,0.1); border-radius: 12px; margin-bottom: 12px;">
+          <strong>Сопоставление колонок:</strong>
+        </div>
+        <div id="mappingSelects"
+          style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px;">
+        </div>
+      </div>
+
+      <div class="modal-cta" style="margin-top: 20px;">
+        <button class="btn btn-secondary"
+          onclick="document.getElementById('importMappingModal').classList.remove('show')">Отмена</button>
+        <button class="btn btn-primary" onclick="applyMappingAndImport()"><i class="fas fa-check"></i>
+          Импортировать</button>
+      </div>
+    </div>
+  </div>
+  <script src="dialer.js"></script>
+</body>
+
+</html>
