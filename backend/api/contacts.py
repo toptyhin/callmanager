@@ -361,6 +361,12 @@ async def import_contacts(
                 skipped_count += 1
                 continue
             
+            # Проверяем и обрезаем поле phone, если оно превышает 20 символов
+            if 'phone' in contact_data and contact_data['phone']:
+                phone_value = contact_data['phone']
+                if len(phone_value) > 20:
+                    contact_data['phone'] = phone_value[:20]
+            
             # Обрабатываем теги (поддерживаем запятую и точку с запятой как разделители)
             tags = []
             if 'tags' in contact_data:
